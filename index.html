@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>AYUSH~PREP — आपका Question Bank और Quiz Platform</title>
 <meta name="description" content="6 subjects, असीमित questions, Vocab wordbook, हर topic और subtopic में theory notes (text/Markdown/JSON import), तुरंत सही/ग़लत जाँच, topic-wise quiz। सब कुछ आपके browser में — बिना login।">
 <meta name="theme-color" content="#e6d5c6">
@@ -1059,7 +1060,7 @@ code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;padd
 .tprev .tpi{display:flex;gap:8px;align-items:baseline;padding:3px 0}
 .tprev .tpi span:first-child{font-weight:800;color:var(--ink);flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tprev .tpi span:last-child{font-size:11px;color:var(--ink-3);font-weight:700;flex:0 0 auto}
-.seg{display:inline-flex;gap:4px;padding:4px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line)}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:11px;background:var(--panel-2);border:1px solid var(--line-2)}
 .seg button{padding:7px 13px;border-radius:8px;font-size:12.5px;font-weight:750;color:var(--ink-2);transition:.16s}
 .seg button:hover{color:var(--ink)}
 .seg button.on{background:var(--panel);color:var(--brand);box-shadow:var(--sh-1);border:1px solid var(--line)}
@@ -4366,113 +4367,172 @@ html.eye-comfort body::after{content:'';position:fixed;inset:0;background:rgba(2
 /* ---------- Youtube Notes cards ---------- */
 .ytn-note{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:11.5px;line-height:1.5;color:var(--ink-2);text-align:left;white-space:pre-line;overflow-wrap:anywhere;margin-top:2px}
 .ytn-open{position:absolute;top:7px;right:46px;z-index:2;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:rgba(239,68,68,.12);color:#ef4444;border:1px solid rgba(239,68,68,.35);font-size:13px;text-decoration:none;box-shadow:0 2px 7px rgba(0,0,0,.15);transition:transform .16s ease,background .16s ease}
+.ytn-readbtn{position:absolute;top:7px;right:85px;z-index:2;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);font-size:14px;line-height:1;cursor:pointer;box-shadow:var(--sh-1)}
+.ytn-readbtn:hover{filter:brightness(.94)}
+.ytn-pdbtn{position:absolute;top:7px;right:124px;z-index:2;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--panel);color:var(--ink-2);border:1px solid var(--line);font-size:14px;line-height:1;cursor:pointer;box-shadow:var(--sh-1)}
+.ytn-pdbtn:hover{filter:brightness(.94)}
 .ytn-open:hover{background:rgba(239,68,68,.22);transform:scale(1.06)}
+/* ---------- YT link preview (thumbnail + duration) ---------- */
+.yt-linkpv{display:flex;gap:12px;align-items:center;margin:8px 0 4px;padding:8px;border:1px solid var(--line);border-radius:14px;background:var(--panel-2)}
+.yt-linkpv[hidden]{display:none}
+.yt-linkpv-thumb{position:relative;width:132px;height:74px;flex:0 0 auto;border-radius:10px;overflow:hidden;background:var(--panel);border:1px solid var(--line)}
+.yt-linkpv-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-linkpv-play{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;color:#fff;background:rgba(0,0,0,.3);font-size:20px;text-shadow:0 1px 4px rgba(0,0,0,.6);pointer-events:none}
+.yt-linkpv-meta{min-width:0;display:flex;flex-direction:column;gap:7px;align-items:flex-start}
+.yt-linkpv-meta b{font-size:13.5px;color:var(--ink)}
+.yt-linkpv-dur{background:var(--brand-soft);color:var(--brand);border:1px solid var(--brand);border-radius:999px;padding:3px 10px;font-size:12.5px;font-weight:800;white-space:nowrap}
+.yt-pvhost{position:absolute;width:1px;height:1px;left:-9999px;top:0;overflow:hidden;opacity:0;pointer-events:none}
+/* ---------- In-app PDF viewer (YT link se bani PDF) ---------- */
+#pdfvRoot{position:fixed;inset:0;z-index:600;display:flex;align-items:stretch;justify-content:center;background:rgba(8,12,10,.72);padding:16px}
+#pdfvRoot:empty{display:none}
+.pdfv{display:flex;flex-direction:column;width:min(920px,100%);max-height:100%;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:var(--sh-2)}
+.pdfv-bar{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 12px;background:var(--panel-2);border-bottom:1px solid var(--line);flex-wrap:wrap}
+.pdfv-title{font-weight:800;font-size:14px;color:var(--ink);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pdfv-tools{display:flex;gap:6px;flex-wrap:wrap}
+.pdfv-btn{border:1px solid var(--line-2);background:var(--panel);color:var(--ink);border-radius:10px;padding:7px 12px;font-weight:700;font-size:13px;cursor:pointer}
+.pdfv-btn:hover{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.pdfv-btn.on{background:var(--brand-soft);border-color:var(--brand);color:var(--brand)}
+.pdfv-x{border-color:transparent}
+.pdfv-pages{overflow:auto;padding:16px;display:flex;flex-direction:column;gap:14px;align-items:center;background:var(--bg-2)}
+.pdfv-pages img{width:100%;max-width:760px;height:auto;border:1px solid var(--line);border-radius:6px;background:#fff;display:block}
+.pdfv.dark{background:#141414;border-color:#333}
+.pdfv.dark .pdfv-bar{background:#1e1e1e;border-color:#333}
+.pdfv.dark .pdfv-title{color:#f2f2f2}
+.pdfv.dark .pdfv-btn{background:#262626;border-color:#4a4a4a;color:#f2f2f2}
+.pdfv.dark .pdfv-btn:hover{background:#3a3a3a;border-color:#9a9a9a;color:#fff}
+.pdfv.dark .pdfv-pages{background:#0d0d0d}
+.pdfv.dark .pdfv-pages img{filter:invert(1) hue-rotate(180deg);border-color:#3a3a3a}
 /* ---------- Youtube Notes hero (screenshot style) ---------- */
-.ytn-hero{position:relative;background:linear-gradient(135deg,#0f2138,#141a2e);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:58px 24px 22px;text-align:center;margin:4px 0 18px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
-.ytn-keybtn{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#dbe4f0;transition:all .15s}
-.ytn-keybtn:hover{background:rgba(255,255,255,.16);transform:translateY(-1px)}
+.ytn-hero{position:relative;background:linear-gradient(180deg,var(--hero) 0%,var(--hero) 78%,var(--panel) 93%,var(--panel) 100%);border:1px solid var(--line);border-radius:18px;padding:58px 24px 22px;text-align:center;margin:4px 0 18px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.ytn-keybtn .yk-dot{width:7px;height:7px;flex:none}
+.ytn-keybtn{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:8px 14px;border-radius:999px;font-size:12.5px;font-weight:800;cursor:pointer;font-family:inherit;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);transition:all .15s}
+.ytn-keybtn:hover{background:var(--panel);transform:translateY(-1px)}
 .ytn-keybtn.ok{background:rgba(34,197,94,.15);border-color:rgba(34,197,94,.5);color:#4ade80}
 .ytn-keybtn.ok:hover{background:rgba(34,197,94,.25)}
 .ytn-keybtn.bad{background:rgba(239,68,68,.14);border-color:rgba(239,68,68,.5);color:#f87171}
 .ytn-keybtn.bad:hover{background:rgba(239,68,68,.24)}
 .ytn-keybtn.check{opacity:.75;cursor:default;transform:none}
-.ytn-title{font-size:clamp(24px,3.4vw,36px);line-height:1.25;margin:0 0 8px;color:#fff;letter-spacing:-.01em;padding:0 4px}
-.ytn-hot{background:linear-gradient(90deg,#ff4d4d,#ff2d9c);-webkit-background-clip:text;background-clip:text;color:transparent}
-.ytn-sub{margin:0 auto 18px;max-width:640px;color:#9fb0c8;font-size:14.5px;line-height:1.65}
-.ytn-seg{display:flex;gap:5px;padding:5px;border-radius:999px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);justify-content:center;flex-wrap:wrap;max-width:600px;margin:0 auto}
-.seg{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:999px;border:0;background:transparent;color:#c3d0e4;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .16s ease}
-.seg:hover{color:#fff;background:rgba(255,255,255,.08)}
-.seg.on{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 5px 14px rgba(37,99,235,.4)}
-.ytn-panel{background:linear-gradient(135deg,#0f2138,#141a2e);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:24px 22px;margin:0 0 18px;box-shadow:0 10px 26px rgba(0,0,0,.18);text-align:left}
-.ytn-flabel{font-size:16.5px;font-weight:800;color:#e7eefb;margin:18px 0 10px}
+.ytn-libbtn{position:absolute;top:14px;left:14px;z-index:3;display:inline-flex;align-items:center;gap:6px;padding:9px 16px;border-radius:999px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;border:1px solid rgba(251,191,36,.5);background:linear-gradient(135deg,#f59e0b,#f97316);color:#fff;box-shadow:0 6px 16px rgba(249,115,22,.4);transition:all .15s}
+.ytn-libbtn:hover{background:linear-gradient(135deg,#fbbf24,#fb923c);transform:translateY(-1px);box-shadow:0 8px 20px rgba(249,115,22,.5)}
+/* ---------- Library page ---------- */
+.lib-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px;margin-top:6px}
+.lib-card{display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:24px 22px;border-radius:18px;border:1px solid rgba(127,127,127,.3);background:linear-gradient(160deg,rgba(59,130,246,.14),rgba(148,163,184,.08));cursor:pointer;font-family:inherit;text-align:left;color:inherit;transition:transform .15s ease,box-shadow .15s ease}
+.lib-card:hover{transform:translateY(-3px);box-shadow:0 14px 30px rgba(0,0,0,.25)}
+.lib-ico{font-size:30px}
+.lib-card b{font-size:19px}
+.lib-count{font-size:13px;font-weight:800;color:#2563eb;background:rgba(59,130,246,.15);border:1px solid rgba(59,130,246,.4);padding:3px 11px;border-radius:999px}
+.lib-card small{font-size:13px;opacity:.75;line-height:1.6}
+.lib-list{display:flex;flex-direction:column;gap:12px;margin-top:6px}
+.lib-row{display:flex;align-items:center;gap:14px;justify-content:space-between;padding:14px 16px;border:1px solid rgba(127,127,127,.3);border-radius:14px;background:rgba(127,127,127,.07)}
+.lib-rowmain{min-width:0;display:flex;flex-direction:column;gap:3px}
+.lib-rowmain b{font-size:15.5px}
+.lib-sub{font-size:12.5px;opacity:.7}
+.lib-snip{font-size:13px;opacity:.8;overflow:hidden;text-overflow:ellipsis;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.lib-subjgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:14px}
+.lib-subjcard{display:flex;flex-direction:column;align-items:center;gap:8px;padding:20px 12px;border-radius:16px;border:1px solid rgba(127,127,127,.3);background:rgba(127,127,127,.07);cursor:pointer;font-family:inherit;color:inherit;text-align:center;transition:transform .15s ease,box-shadow .15s ease}
+.lib-subjcard:hover{transform:translateY(-3px);box-shadow:0 10px 24px rgba(0,0,0,.2)}
+.lib-subjico{font-size:30px;width:56px;height:56px;display:flex;align-items:center;justify-content:center;border-radius:16px;background:linear-gradient(135deg,rgba(59,130,246,.18),rgba(148,163,184,.14))}
+.lib-subjcard b{font-size:15.5px}
+.lib-subjhead{font-size:17px;font-weight:800;margin:0 0 12px;display:flex;align-items:center;gap:10px}
+.ytn-title{font-size:clamp(24px,3.4vw,36px);line-height:1.25;margin:0 0 8px;color:var(--hero-ink);letter-spacing:-.01em;padding:0 4px}
+.ytn-hot{color:var(--hero-ink);opacity:.82;text-shadow:0 1px 8px rgba(0,0,0,.18)}
+.ytn-sub{margin:0 auto 18px;max-width:640px;color:var(--hero-ink);opacity:.92;font-size:14.5px;line-height:1.65}
+.ytn-seg{display:flex;gap:5px;padding:5px;border-radius:999px;background:var(--panel-2);border:1px solid var(--line-2);justify-content:center;flex-wrap:wrap;max-width:600px;margin:0 auto}
+.seg{display:inline-flex;align-items:center;gap:7px;padding:11px 20px;border-radius:999px;border:0;background:transparent;color:var(--ink-2);font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .16s ease}
+.seg:hover{color:var(--ink);background:var(--panel)}
+.seg.on:hover{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.seg.on{background:var(--ink);color:var(--bg);border-color:var(--ink);box-shadow:0 0 0 1px var(--brand),var(--sh-1)}
+.ytn-panel{background:linear-gradient(135deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:24px 22px;margin:0 0 18px;box-shadow:0 10px 26px rgba(0,0,0,.18);text-align:left}
+.ytn-flabel{font-size:16.5px;font-weight:800;color:var(--ink);margin:18px 0 10px}
 .ytn-panel>.ytn-flabel:first-child{margin-top:0}
-.ytn-linkrow{display:flex;gap:8px;align-items:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:7px 8px 7px 10px}
+.ytn-linkrow{display:flex;gap:8px;align-items:center;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:7px 8px 7px 10px}
 .ytn-yticon{width:36px;height:26px;border-radius:6px;background:#ff0000;color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px;flex:0 0 auto;font-weight:900}
-.ytn-linkrow input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#e7eefb;font-size:14.5px;font-family:inherit;padding:8px 2px}
-.ytn-linkrow input::placeholder{color:#5f7291}
-.ytn-copy{width:40px;height:40px;border-radius:10px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);color:#dbe4f0;cursor:pointer;font-size:16px;flex:0 0 auto;transition:background .15s}
-.ytn-copy:hover{background:rgba(255,255,255,.18)}
+.ytn-linkrow input{flex:1;min-width:0;background:transparent;border:0;outline:none;color:var(--ink);font-size:14.5px;font-family:inherit;padding:8px 2px}
+.ytn-linkrow input::placeholder{color:var(--ink-3)}
+.ytn-copy{width:40px;height:40px;border-radius:10px;background:var(--panel-2);border:1px solid var(--line);color:var(--ink-2);cursor:pointer;font-size:16px;flex:0 0 auto;transition:background .15s}
+.ytn-copy:hover{background:var(--panel)}
 .ytn-lang{display:flex;gap:12px}
-.ytn-langbtn{flex:1;padding:15px 10px;border-radius:14px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#c3d0e4;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s}
-.ytn-langbtn:hover{background:rgba(255,255,255,.1);color:#fff}
+.ytn-langbtn{flex:1;padding:15px 10px;border-radius:14px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s}
+.ytn-langbtn:hover{background:var(--panel);color:var(--ink)}
 .ytn-langbtn.on{background:linear-gradient(135deg,#3b82f6,#2563eb);border-color:transparent;color:#fff;box-shadow:0 6px 16px rgba(37,99,235,.35)}
 .ytn-lens{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:16px}
-.ytn-lencard{position:relative;padding:20px 10px 14px;border-radius:16px;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.05);color:#fff;font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;flex-direction:column;gap:8px;align-items:center}
-.ytn-lencard:hover{background:rgba(255,255,255,.1)}
+.ytn-lencard{position:relative;padding:20px 10px 14px;border-radius:16px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink);font-size:17px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;display:flex;flex-direction:column;gap:8px;align-items:center}
+.ytn-lencard:hover{background:var(--panel)}
 .ytn-lencard.on{border-color:#3b82f6;background:rgba(59,130,246,.14);box-shadow:0 0 0 1px #3b82f6,0 8px 18px rgba(37,99,235,.25)}
-.ytn-lencard .pg{font-size:13px;color:#8fa3bf;font-weight:600}
+.ytn-lencard .pg{font-size:13px;color:var(--ink-3);font-weight:600}
 .ytn-best{position:absolute;top:-13px;left:50%;transform:translateX(-50%);background:linear-gradient(90deg,#f59e0b,#f97316);color:#fff;font-size:11.5px;font-weight:800;padding:4px 12px;border-radius:999px;white-space:nowrap;box-shadow:0 4px 10px rgba(249,115,22,.4)}
-.ytn-pdesc{font-size:14.5px;line-height:1.75;color:#9fb0c8;margin:16px 0 0}
+.ytn-pdesc{font-size:14.5px;line-height:1.75;color:var(--ink-2);margin:16px 0 0}
 .ytn-gen{width:100%;margin-top:18px;padding:17px;border-radius:16px;border:0;font-size:16.5px;font-weight:800;cursor:pointer;font-family:inherit;color:#fff;background:linear-gradient(135deg,#6366f1,#8b5cf6);box-shadow:0 9px 22px rgba(99,102,241,.4);transition:transform .15s,filter .15s}
 .ytn-gen:hover{transform:translateY(-1px);filter:brightness(1.08)}
 .ytn-gen.blue{background:linear-gradient(135deg,#3b82f6,#2563eb);box-shadow:0 9px 22px rgba(37,99,235,.4)}
-.ytn-drop{border:2px dashed rgba(255,255,255,.3);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;background:rgba(255,255,255,.03);transition:all .15s;position:relative}
+.ytn-drop{border:2px dashed var(--line-2);border-radius:16px;padding:30px 16px;text-align:center;cursor:pointer;background:var(--panel-2);transition:all .15s;position:relative}
 .ytn-drop:hover{border-color:#3b82f6;background:rgba(59,130,246,.07)}
 .ytn-drop .pdfico{font-size:38px;display:block}
-.ytn-drop b{display:block;color:#fff;font-size:18px;font-weight:800;margin-top:10px}
-.ytn-drop span{display:block;color:#8fa3bf;font-size:13.5px;margin-top:5px}
+.ytn-drop b{display:block;color:var(--ink);font-size:18px;font-weight:800;margin-top:10px}
+.ytn-drop span{display:block;color:var(--ink-3);font-size:13.5px;margin-top:5px}
 .ytn-drop.has{border-style:solid;border-color:rgba(52,211,153,.5);background:rgba(52,211,153,.07)}
-.ytn-pdel{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#dbe4f0;cursor:pointer;font-size:13px}
-.ytn-foot{font-size:13.5px;line-height:1.7;color:#8fa3bf;margin:16px 0 0}
+.ytn-pdel{position:absolute;top:8px;right:10px;width:30px;height:30px;border-radius:8px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);cursor:pointer;font-size:13px}
+.ytn-foot{font-size:13.5px;line-height:1.7;color:var(--ink-3);margin:16px 0 0}
 /* ---------- Youtube Notes: और विकल्प accordion ---------- */
-.ytn-adv{border:1px solid rgba(255,255,255,.14);border-radius:16px;background:rgba(255,255,255,.04);margin-top:20px;overflow:hidden}
+.ytn-adv{border:1px solid var(--line);border-radius:16px;background:var(--panel-2);margin-top:20px;overflow:hidden}
 .ytn-advhead{display:flex;align-items:center;gap:12px;width:100%;padding:16px;border:0;background:transparent;cursor:pointer;font-family:inherit;text-align:left}
-.ytn-advhead:hover{background:rgba(255,255,255,.05)}
+.ytn-advhead:hover{background:var(--panel)}
 .advico{font-size:20px;flex:0 0 auto}
 .advtxt{flex:1;min-width:0}
-.advtxt b{display:block;color:#fff;font-size:17px;font-weight:800}
-.advtxt small{display:block;color:#8fa3bf;font-size:13px;margin-top:3px}
-.advchev{color:#8fa3bf;font-size:18px;transition:transform .2s ease;flex:0 0 auto;transform:rotate(180deg)}
+.advtxt b{display:block;color:var(--ink);font-size:17px;font-weight:800}
+.advtxt small{display:block;color:var(--ink-3);font-size:13px;margin-top:3px}
+.advchev{color:var(--ink-3);font-size:18px;transition:transform .2s ease;flex:0 0 auto;transform:rotate(180deg)}
 .ytn-adv.open .advchev{transform:rotate(0deg)}
-.ytn-advbody{padding:6px 16px 18px;border-top:1px solid rgba(255,255,255,.08)}
-.ytn-seg2{display:flex;gap:8px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:6px}
+.ytn-advbody{padding:6px 16px 18px;border-top:1px solid var(--line)}
+.ytn-seg2{display:flex;gap:8px;background:var(--panel-2);border:1px solid var(--line);border-radius:14px;padding:6px}
 .ytn-seg2.mt{margin-top:12px}
-.sbtn{flex:1;min-width:0;padding:13px 8px;border-radius:10px;border:0;background:transparent;color:#c3d0e4;font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;line-height:1.3}
-.sbtn:hover{background:rgba(255,255,255,.08);color:#fff}
+.sbtn{flex:1;min-width:0;padding:13px 8px;border-radius:10px;border:0;background:transparent;color:var(--ink-2);font-size:15px;font-weight:800;cursor:pointer;font-family:inherit;transition:all .15s;line-height:1.3}
+.sbtn:hover{background:var(--panel);color:var(--ink)}
 .sbtn.on{background:linear-gradient(135deg,#3b82f6,#2563eb);color:#fff;box-shadow:0 5px 14px rgba(37,99,235,.35)}
 .sbtn.big{padding:16px 12px;font-size:15.5px}
 .ytn-incs{display:flex;flex-wrap:wrap;gap:10px}
-.inc{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#8fa3bf;font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
-.inc:hover{border-color:rgba(255,255,255,.35);color:#dbe4f0}
-.inc.on{border-color:#22c55e;background:rgba(34,197,94,.1);color:#eafff2;box-shadow:0 0 0 1px rgba(34,197,94,.35)}
+.inc{display:inline-flex;align-items:center;gap:7px;padding:11px 16px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:14.5px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.inc:hover{border-color:var(--line-2);color:var(--ink)}
+.inc.on{border-color:var(--ok);background:var(--ok-soft);color:var(--ok);box-shadow:0 0 0 1px var(--ok-line)}
 .inc .ickt{font-weight:900}
-.ysub{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1.5px solid rgba(255,255,255,.18);background:rgba(255,255,255,.04);color:#8fa3bf;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
-.ysub:hover{border-color:rgba(255,255,255,.35);color:#dbe4f0}
-.ysub.on{border-color:#3b82f6;background:rgba(59,130,246,.14);color:#e7f0ff;box-shadow:0 0 0 1px #3b82f6}
+.ysub{display:inline-flex;align-items:center;gap:6px;padding:10px 15px;border-radius:999px;border:1.5px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.ysub:hover{border-color:var(--line-2);color:var(--ink)}
+.ysub.on{border-color:var(--brand);background:var(--brand-soft);color:var(--brand);box-shadow:0 0 0 1px var(--brand)}
 .ytn-gen.loading{opacity:.85;cursor:wait;transform:none;filter:none}
-.ytn-ref{width:100%;box-sizing:border-box;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);border-radius:12px;padding:12px 14px;color:#e7eefb;font-size:14px;font-family:inherit;min-height:96px;resize:vertical;outline:none;line-height:1.65;transition:border-color .15s}
+.ytn-ref{width:100%;box-sizing:border-box;background:var(--panel-2);border:1px solid var(--line);border-radius:12px;padding:12px 14px;color:var(--ink);font-size:14px;font-family:inherit;min-height:96px;resize:vertical;outline:none;line-height:1.65;transition:border-color .15s}
 .ytn-ref:focus{border-color:#3b82f6}
-.ytn-ref::placeholder{color:#5f7291}
+.ytn-ref::placeholder{color:var(--ink-3)}
 /* ---------- generated notes reader ---------- */
-.ytn-reader{background:linear-gradient(135deg,#0f2138,#141a2e);border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 14px 12px;margin:0 0 16px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
+.ytn-reader{background:linear-gradient(135deg,var(--panel),var(--panel-2));border:1px solid var(--line);border-radius:18px;padding:14px 14px 12px;margin:0 0 16px;box-shadow:0 10px 26px rgba(0,0,0,.18)}
 .ytn-rhead{display:flex;align-items:center;gap:10px;justify-content:space-between;padding:4px 6px 12px}
-.ytn-rtitle{color:#fff;font-size:16px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ytn-rtitle{color:var(--ink);font-size:16px;font-weight:800;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .ytn-rbtns{display:flex;gap:8px;flex:0 0 auto}
-.ytn-rbtn{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#dbe4f0;font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
-.ytn-rbtn:hover{background:rgba(255,255,255,.16);color:#fff}
-.ytn-rfoot{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 6px 4px;color:#4ade80;font-size:13.5px;font-weight:700}
+.ytn-rbtn{padding:8px 14px;border-radius:10px;border:1px solid var(--line);background:var(--panel-2);color:var(--ink-2);font-size:13px;font-weight:700;cursor:pointer;font-family:inherit;transition:all .15s}
+.ytn-rbtn:hover{background:var(--panel);color:var(--ink)}
+.ytn-rfoot{display:flex;align-items:center;justify-content:center;gap:6px;flex-wrap:wrap;padding:12px 6px 4px;color:var(--ok);font-size:13.5px;font-weight:700}
 .ytn-paper{--ytnwm:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='200'%3E%3Ctext x='150' y='115' transform='rotate(-30 150 100)' text-anchor='middle' font-family='Arial,Helvetica,sans-serif' font-size='26' font-weight='700' fill='%230f172a' fill-opacity='0.055'%3EAyush~Prep%3C/text%3E%3C/svg%3E");margin-top:2px;border-radius:14px;padding:22px 24px;background:#fffef8;background-image:var(--ytnwm);color:#1f2937;text-align:left;line-height:1.85;font-size:15.5px;overflow-wrap:anywhere;max-height:60vh;overflow:auto;border:1px solid rgba(255,255,255,.2)}
 .ytn-paper.line{background-color:#f9fcff;background-image:var(--ytnwm),repeating-linear-gradient(to bottom,transparent 0 31px,rgba(96,165,250,.3) 31px 32px);background-repeat:repeat,repeat}
 .ytn-paper.graph{background-color:#f5faff;background-image:var(--ytnwm),linear-gradient(rgba(96,165,250,.22) 1px,transparent 1px),linear-gradient(90deg,rgba(96,165,250,.22) 1px,transparent 1px);background-size:auto,auto 24px,24px auto;background-repeat:repeat,repeat,repeat}
 .ytn-paper.big{font-size:18.5px}
-.ytn-paper h2{font-size:1.38em;margin:22px 0 10px;color:#c0392b;border-bottom:2px solid #c0392b;padding-bottom:6px}
-.ytn-paper h3{font-size:1.16em;margin:16px 0 6px;color:#c0392b}
-.ytn-paper h4,.ytn-paper h5,.ytn-paper h6{font-size:1.02em;margin:12px 0 4px;color:#0f172a}
+.ytn-paper h2{font-size:1.38em;margin:22px 0 10px;color:var(--brand);border-bottom:2px solid var(--brand);padding-bottom:6px}
+.ytn-paper h3{font-size:1.16em;margin:16px 0 6px;color:#7c3aed}
+.ytn-paper h4{font-size:1.06em;margin:13px 0 5px;color:#ea580c}
+.ytn-paper h5,.ytn-paper h6{font-size:1.02em;margin:12px 0 4px;color:#0f766e}
 .ytn-paper p{margin:8px 0}
 .ytn-paper ul{margin:8px 0;padding-left:22px}
 .ytn-paper li{margin:4px 0}
-.ytn-paper b{color:#0f172a}
+.ytn-paper b{color:#b45309;background:linear-gradient(transparent 52%,rgba(250,204,21,.45) 52%);padding:0 2px;border-radius:2px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
 .ytn-paper a{color:#2563eb}
 .ytn-paper hr{border:0;border-top:1px dashed #94a3b8;margin:14px 0}
 /* ---------- pdf result ---------- */
-.ytn-result{background:linear-gradient(135deg,#0f2138,#141a2e);border:1px solid rgba(52,211,153,.35);border-radius:18px;padding:14px 16px 16px;margin:0 0 16px;box-shadow:0 10px 26px rgba(0,0,0,.18);text-align:left}
-.yr-path{color:#8fa3bf;font-size:13px;font-weight:600}
+.ytn-result{background:linear-gradient(135deg,var(--panel),var(--panel-2));border:1px solid rgba(52,211,153,.35);border-radius:18px;padding:14px 16px 16px;margin:0 0 16px;box-shadow:0 10px 26px rgba(0,0,0,.18);text-align:left}
+.yr-path{color:var(--ink-3);font-size:13px;font-weight:600}
 .yr-list{margin:6px 0 4px;padding-left:22px;max-height:260px;overflow:auto}
-.yr-list li{color:#dbe4f0;font-size:14px;margin:8px 0;line-height:1.55}
-.yr-ans{display:block;color:#4ade80;font-size:13px;font-weight:700;margin-top:2px}
-.yr-more{color:#8fa3bf;font-size:13px;margin:4px 0 10px}
+.yr-list li{color:var(--ink-2);font-size:14px;margin:8px 0;line-height:1.55}
+.yr-ans{display:block;color:var(--ok);font-size:13px;font-weight:700;margin-top:2px}
+.yr-more{color:var(--ink-3);font-size:13px;margin:4px 0 10px}
 .ytn-result .ytn-gen{margin-top:10px}
-.ytn-wmbrand{color:#8fa3bf;font-weight:600;font-size:12.5px;letter-spacing:.04em}
+.ytn-wmbrand{color:var(--ink-3);font-weight:600;font-size:12.5px;letter-spacing:.04em}
 /* ---------- timestamp play pills + video lightbox ---------- */
 .ytn-tlink{display:inline-flex;align-items:center;gap:4px;padding:2px 11px;border-radius:999px;background:#e53935;color:#fff;font-size:12.5px;font-weight:700;border:0;cursor:pointer;font-family:inherit;vertical-align:middle;margin:1px 3px;line-height:1.7;transition:background .15s ease,transform .15s ease}
 .ytn-tlink:hover{background:#c62828;transform:translateY(-1px)}
@@ -4481,9 +4541,54 @@ html.eye-comfort body::after{content:'';position:fixed;inset:0;background:rgba(2
 .ytn-lbhead{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;color:#e7eefb;font-size:14px;font-weight:700}
 .ytn-lbclose{width:34px;height:34px;border-radius:8px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.08);color:#fff;cursor:pointer;font-size:15px;font-family:inherit}
 .ytn-lbclose:hover{background:rgba(255,255,255,.18)}
+.ytn-lbext{display:inline-block;margin-left:8px;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.28);background:rgba(255,255,255,.1);color:#e7eefb;font-size:12px;font-weight:700;text-decoration:none;vertical-align:middle}
+.ytn-lbext:hover{background:rgba(255,255,255,.2)}
+/* ---------- Gym Arena (daily progress photos) ---------- */
+.gym-stats{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 14px}
+.gym-stats span{padding:7px 12px;border-radius:999px;background:var(--brand-soft);color:var(--brand);font-size:13px;font-weight:750;border:1px solid var(--brand)}
+.gym-up{margin-bottom:16px}
+.gym-angles{display:flex;gap:8px;flex-wrap:wrap}
+.gym-datel{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:800;color:var(--ink-2);margin:14px 0 8px;text-transform:uppercase;letter-spacing:.4px}
+.gym-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:10px}
+.gym-ph{position:relative;padding:0;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:var(--panel);cursor:pointer;aspect-ratio:3/4}
+.gym-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.gym-tag{position:absolute;left:6px;bottom:6px;padding:2px 8px;border-radius:999px;background:rgba(0,0,0,.62);color:#fff;font-size:11px;font-weight:700}
+.gym-lb{position:fixed;inset:0;z-index:620;display:flex;align-items:center;justify-content:center;background:rgba(8,12,10,.8);padding:16px}
+.gym-lbcard{max-width:min(560px,100%);max-height:90vh;background:var(--panel);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+.gym-lbcard>img{max-width:100%;max-height:74vh;object-fit:contain;background:#000}
+.gym-lbbar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;font-size:13px;font-weight:700;color:var(--ink)}
+.gym-lbbtns{display:flex;gap:8px}
+/* ---------- AI Chat (Groq/OpenRouter/Gemini) ---------- */
+.yk-chips{display:flex;gap:8px;flex-wrap:wrap;margin:2px 0 10px}
+.yk-dot{width:8px;height:8px;border-radius:50%;background:#22c55e;display:inline-block;box-shadow:0 0 0 0 rgba(34,197,94,.6);animation:ykblink 1.4s infinite}
+@keyframes ykblink{0%{box-shadow:0 0 0 0 rgba(34,197,94,.55);opacity:1}70%{box-shadow:0 0 0 7px rgba(34,197,94,0);opacity:.6}100%{box-shadow:0 0 0 0 rgba(34,197,94,0);opacity:1}}
+.aichat-hero{background:linear-gradient(135deg,var(--brand) 0%,#0a66c2 100%);color:#fff;border-radius:16px;padding:20px 22px;margin-bottom:14px;box-shadow:0 12px 30px -14px rgba(10,102,194,.65);position:relative;overflow:hidden}
+.aichat-hero:after{content:'';position:absolute;right:-30px;top:-40px;width:160px;height:160px;border-radius:50%;background:rgba(255,255,255,.12)}
+.aichat-hero .eyebrow{color:rgba(255,255,255,.85)}
+.aichat-hero .h-sec{color:#fff;margin:4px 0 6px}
+.aichat-hero .p-sec{color:rgba(255,255,255,.9);margin:0;font-size:13px}
+.chat-provs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+.chat-provs .chip{display:inline-flex;align-items:center;gap:6px;transition:box-shadow .18s,transform .18s}
+.chat-provs .chip.on{box-shadow:0 6px 16px -8px rgba(10,102,194,.85);transform:translateY(-1px)}
+.chat-box{display:flex;flex-direction:column;gap:10px;padding:16px;border:1px solid var(--line);border-radius:8px;background:linear-gradient(180deg,rgba(10,102,194,.04),transparent 42%),var(--panel);min-height:180px;max-height:52vh;overflow-y:auto;margin-bottom:12px;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),0 14px 34px -24px rgba(0,0,0,.5)}
+.chat-box::-webkit-scrollbar{width:8px}
+.chat-box::-webkit-scrollbar-thumb{background:rgba(127,127,127,.35);border-radius:8px}
+.chat-msg{max-width:82%;padding:10px 14px;border-radius:5px;font-size:14px;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;box-shadow:0 3px 10px -6px rgba(0,0,0,.35)}
+.chat-me{align-self:flex-end;background:linear-gradient(135deg,var(--brand),#0a66c2);color:#fff;border:1px solid transparent;border-bottom-right-radius:2px}
+.chat-ai{align-self:flex-start;background:rgba(127,127,127,.12);color:var(--ink);border:1px solid var(--line);border-bottom-left-radius:2px}
+.chat-typing{display:flex;gap:5px;align-items:center;min-width:52px}
+.chat-typing i{width:7px;height:7px;border-radius:50%;background:var(--brand);display:inline-block;animation:chatdot 1.2s infinite ease-in-out}
+.chat-typing i:nth-child(2){animation-delay:.2s}
+.chat-typing i:nth-child(3){animation-delay:.4s}
+@keyframes chatdot{0%,80%,100%{opacity:.25;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.chat-row{display:flex;gap:10px;align-items:center}
+.chat-row .inp{flex:1;transition:box-shadow .18s,border-color .18s}
+.chat-row .inp:focus{border-color:var(--brand);box-shadow:0 0 0 3px rgba(10,102,194,.3)}
+.chat-row .btn{background:linear-gradient(135deg,var(--brand),#0a66c2);color:#fff;border:none;box-shadow:0 8px 18px -10px rgba(10,102,194,.9);transition:transform .15s,box-shadow .15s}
+.chat-row .btn:hover{transform:translateY(-1px);box-shadow:0 12px 22px -10px rgba(10,102,194,.9)}
 .ytn-lbframe{position:relative;padding-top:56.25%;background:#000}
 .ytn-lbframe iframe{position:absolute;top:0;left:0;width:100%;height:100%;border:0}
-.ytn-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:rgba(255,255,255,.16);font-size:12px;font-weight:800}
+.ytn-badge{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:999px;background:var(--brand-soft);font-size:12px;font-weight:800}
 </style>
 </head>
 <body>
@@ -4527,7 +4632,6 @@ html.eye-comfort body::after{content:'';position:fixed;inset:0;background:rgba(2
     <button class="icon-btn" id="drawerClose" aria-label="बंद करें"></button>
   </div>
   <div class="drawer-body" id="drawerBody"></div>
-  <div id="buildTag" style="padding:8px 14px 14px;font-size:11px;opacity:.55;text-align:center">Build 07-Dec · Practice Light Candy</div>
 </aside>
 
 <div class="wrap" id="storageNotice" style="padding-bottom:0" role="status" hidden><div class="banner-warn"></div></div>
@@ -5794,23 +5898,10 @@ function fillDrawer(){
   h+=dItem({href:'#/yt-notes',label:'Youtube Notes',icon:ICONS.play,active:page==='yt-notes'});
   h+=dItem({href:'#/import',label:'Backup & Import',icon:ICONS.upload,active:page==='import'});
   h+=dItem({href:'#/resources',label:'Resources',icon:ICONS.folder,active:page==='resources'});
+  h+=dItem({href:'#/gym-arena',label:'Gym Arena',icon:ICONS.trophy,active:page==='gymarena'});
+  h+=dItem({href:'#/ai-chat',label:'AI Chat',icon:ICONS.bulb,active:page==='aichat'});
 
-  if(DB.subjects.length){
-    h+='<div class="d-sep"></div><div class="d-sec">आपके Subjects</div>';
-    DB.subjects.forEach(function(sb){
-      var openS=treeSubOpen(sb.id);
-      h+='<div class="d-item d-subject-row'+(openS?' d-open':'')+((page==='subject'||page==='vocabwords'||page==='vocabgroup'||page==='vocabquiz'||page==='blackbookquiz')&&state.subjectId===sb.id?' active':'')+'">'
-        +'<button class="d-tw" data-act="tree-subject" data-sid="'+sb.id+'" title="Expand">'+dCaret()+'</button>'
-        +'<a class="d-main" href="#/subject/'+sb.id+'" title="'+esc(sb.name)+'">'
-          +'<span class="d-dot" style="--c:'+subjColor(sb)+'"></span>'
-          +'<span class="d-label">'+esc(sb.name)+'</span>'
-        +'</a>'
-        +'<span class="cnt">'+(isVocabSubject(sb)?(vocabWordCount(sb)?vocabWordCount(sb)+' w':'empty'):(sb.topics.length?sb.topics.length+' top':'empty'))+'</span>'
-        +'</div>';
-      if(openS)h+=drawerTree(sb.id);
-    });
-    h+='<button class="d-item" data-act="add-subject">'+ICONS.plus+'<span>Add new subject</span></button>';
-  }
+
 
   h+='<div class="d-sep"></div><div class="d-sec">Data</div>';
   h+='<button class="d-item" data-act="import-open">'+ICONS.upload+'<span>Import backup</span></button>';
@@ -5999,13 +6090,11 @@ drawerEl.addEventListener('click',function(e){
   }
   try{eyeOn=localStorage.getItem(EYE_KEY)==='1';}catch(e){}
   applyEye();
+  function setEye(v){ eyeOn=!!v; try{localStorage.setItem(EYE_KEY,eyeOn?'1':'0');}catch(e){} applyEye(); }
+  function toggleEye(){ setEye(!eyeOn); toast(eyeOn?'Eye Comfort चालू — नीली रोशनी कम 🌙':'Eye Comfort बंद'); }
+  window.EyeComfort={get:function(){return eyeOn;},set:setEye,toggle:toggleEye};
   var btn=document.getElementById('eyeComfortBtn');
-  if(btn)btn.addEventListener('click',function(){
-    eyeOn=!eyeOn;
-    try{localStorage.setItem(EYE_KEY,eyeOn?'1':'0');}catch(e){}
-    applyEye();
-    toast(eyeOn?'Eye Comfort चालू — नीली रोशनी कम 🌙':'Eye Comfort बंद');
-  });
+  if(btn)btn.addEventListener('click',toggleEye);
 })();
 /* Header fullscreen toggle; keep the icon in sync when fullscreen is exited externally. */
 (function(){
@@ -6051,6 +6140,9 @@ var state={page:'home',subjectId:null,topicId:null,practice:null,quiz:null,vocab
 var onlyShowAnswers=true;
 
 var currentRouteHash=(location.hash&&location.hash!=='#')?location.hash:'#/';
+var yBootNav='navigate';
+try{var yNavE=(performance&&performance.getEntriesByType)?performance.getEntriesByType('navigation'):[];if(yNavE&&yNavE[0]&&yNavE[0].type)yBootNav=yNavE[0].type;}catch(e){}
+if(yBootNav==='reload'&&currentRouteHash!=='#/library'){currentRouteHash='#/library';try{location.hash='#/library';}catch(e){}}
 var routeStack=[];
 function getRouteHash(){
   return currentRouteHash||location.hash||'#/';
@@ -6079,8 +6171,11 @@ function parseRoute(hashOverride){
   if(p[0]==='syl-ch'&&p[1]&&p[2])return {page:'sylchapter',syllabusSubject:p[1],sylChapterKey:p.slice(2).join('/')};
   if(p[0]==='syllabus')return {page:'syllabus',syllabusSubject:p[1]||null};
   if(p[0]==='import')return {page:'import'};
+  if(p[0]==='library')return {page:'library'};
   if(p[0]==='yt-notes')return {page:'yt-notes'};
   if(p[0]==='resources')return {page:'resources'};
+  if(p[0]==='gym-arena')return {page:'gymarena'};
+  if(p[0]==='ai-chat')return {page:'aichat'};
   return {page:'home'};
 }
 function route(hashOverride){
@@ -6705,7 +6800,10 @@ function render(){
     case 'sylchapter': html=viewSylChapterPage(); break;
     case 'revision': html=viewRevision(); break;
     case 'import': html=viewImport(); break;
+    case 'library': html=viewLibrary(); break;
     case 'yt-notes': html=viewYoutubeNotes(); break;
+    case 'gymarena': html=viewGymArena(); break;
+    case 'aichat': html=viewAiChat(); break;
     case 'resources': html=viewResources(); break;
     default: html=viewHome();
   }
@@ -7152,6 +7250,9 @@ var ytFilter='all';
 var ytTab='notes',ytLang='hi',ytLen='detailed',ytPdfName='',ytGenUrlVal='',ytPdfUrlVal='';
 var ytAdv=true,ytPart='full',ytForm='hand',ytPaper='plain',ytSize='big',ytInc=['solved','diagram','photo','timelink','quick'];
 var ytKey=(function(){try{return localStorage.getItem('yt:apikey')||'';}catch(e){return '';}})(),ytKeyState='none';
+var ytGKey=(function(){try{return localStorage.getItem('yt:groqkey')||'';}catch(e){return '';}})(),ytGState='none';
+var ytORKey=(function(){try{return localStorage.getItem('yt:orkey')||'';}catch(e){return '';}})(),ytORState='none';
+var ykSelProv='gemini',chatProv='',chatMsgs=[],chatBusy=false;
 var ytSubjSel='',ytGen='idle',ytGenText='',ytGenTitle='';
 var YT_REF_DEFAULT=[
 'YE SAMPLE HAI — notes BILKUL ISI STRUCTURE aur STYLE me banane hain:','',
@@ -7160,9 +7261,15 @@ var YT_REF_DEFAULT=[
 ].join('\n');
 var ytRef=(function(){try{var v=localStorage.getItem('yt:ref');return (v===null||v===undefined)?YT_REF_DEFAULT:v;}catch(e){return YT_REF_DEFAULT;}})();
 var ytPlayVid='',ytPlayTs=0;
+var libView='home';
+var ytSaved=false,ytLastLibId='';
+var libSubj='';
 var ytPdfB64='',ytPdfSubj='',ytPdfTopic='',ytPdfState='idle',ytPdfResult=null,ytPracSid='',ytPracTid='';
+var ytPdfLang='hi';
+try{var ypr=JSON.parse(localStorage.getItem('yt:pdfres')||'null');if(ypr&&ypr.r&&ypr.r.length){ytPdfResult=ypr.r;ytPracSid=ypr.sid||'';ytPracTid=ypr.tid||'';ytPdfName=ypr.name||'';ytPdfState='done';ytSaved=!!ypr.sn;}}catch(e){}
 document.addEventListener('change',function(e){
   var t=e.target;
+  if(t&&t.id==='gymFile'){ gymFiles(t.files); return; }
   if(!t||t.id!=='ytPdfFile')return;
   var f=t.files&&t.files[0];
   if(!f)return;
@@ -7181,6 +7288,7 @@ document.addEventListener('change',function(e){
 },false);
 function resList(){if(!Array.isArray(DB.resources))DB.resources=[];return DB.resources;}
 function ytList(){if(!Array.isArray(DB.youtubeNotes))DB.youtubeNotes=[];return DB.youtubeNotes;}
+function ytQLibList(){if(!Array.isArray(DB.ytQLibs))DB.ytQLibs=[];return DB.ytQLibs;}
 function resResizeImage(file,cb){
   if(!file){cb('');return;}
   var fr=new FileReader();
@@ -7285,8 +7393,10 @@ function viewYoutubeNotes(){
         +'<span class="res-photo"><span class="res-ph">🎬</span></span>'
         +'<span class="res-name">'+esc(b.title)+'</span>'
         +'<span class="res-subj">'+esc(s?((s.icon||'')+' '+s.name):'—')+'</span>'
-        +(b.note?'<span class="ytn-note">'+esc(b.note)+'</span>':'')
+        +(b.note?'<span class="ytn-note">'+esc(ytMathClean(b.note))+'</span>':'')
         +'</button>'
+        +'<button type="button" class="ytn-pdbtn" data-act="yt-notepdf" data-id="'+esc(b.id)+'" title="PDF view" aria-label="PDF view">📄</button>'
+        +'<button type="button" class="ytn-readbtn" data-act="yt-readnote" data-id="'+esc(b.id)+'" title="\u092a\u0922\u093c\u0947\u0902" aria-label="\u092a\u0922\u093c\u0947\u0902">\ud83d\udcd6</button>'
         +(okUrl?'<a class="ytn-open" href="'+esc(url)+'" target="_blank" rel="noopener" title="Youtube खोलें" aria-label="Youtube खोलें">▶</a>':'')
         +'<button type="button" class="res-del" data-act="yt-del" data-id="'+esc(b.id)+'" title="Note हटाएँ" aria-label="Note हटाएँ">🗑</button>'
         +'</div>';
@@ -7307,13 +7417,17 @@ function viewYoutubeNotes(){
   else if(ytKeyState==='active') keyBtn='<button type="button" class="ytn-keybtn ok" data-act="yt-setkey" title="API key बदलें">✅ Active</button>';
   else if(ytKeyState==='invalid') keyBtn='<button type="button" class="ytn-keybtn bad" data-act="yt-setkey" title="API key सेट/बदलें">⚠ Set API Key</button>';
   else keyBtn='<button type="button" class="ytn-keybtn" data-act="yt-setkey" title="API key सेट करें">🔑 Set API Key</button>';
+  if(ytKeyState!=='checking'&&(ytKeyState==='active'||ytGState==='active'||ytORState==='active')){
+    keyBtn=keyBtn.replace('</button>','<span class="yk-dot"></span></button>');
+  }
+  var libBtn='<button type="button" class="ytn-libbtn" data-act="yt-library" title="Library">📚 Library</button>';
   var yPlayer='';
   if(ytPlayVid){
     yPlayer='<div class="ytn-lb" data-act="yt-playclose">'
       +'<div class="ytn-lbcard" data-act="yt-playnoop">'
-      +'<div class="ytn-lbhead"><span>▶ Youtube — '+ytPlayTs+'s se</span>'
+      +'<div class="ytn-lbhead"><span>▶ Youtube — '+ytPlayTs+'s se <a class="ytn-lbext" href="https://www.youtube.com/watch?v='+esc(ytPlayVid)+'&t='+parseInt(ytPlayTs,10)+'s" target="_blank" rel="noopener" title="YouTube par kholein" aria-label="YouTube par kholein">↗ YouTube</a></span>'
       +'<button type="button" class="ytn-lbclose" data-act="yt-playclose" title="बंद करें" aria-label="बंद करें">✕</button></div>'
-      +'<div class="ytn-lbframe"><iframe src="https://www.youtube.com/embed/'+esc(ytPlayVid)+'?start='+parseInt(ytPlayTs,10)+'&amp;autoplay=1" title="Youtube video" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
+      +'<div class="ytn-lbframe"><iframe src="https://www.youtube.com/embed/'+esc(ytPlayVid)+'?start='+parseInt(ytPlayTs,10)+'&amp;autoplay=1" title="Youtube video" referrerpolicy="strict-origin-when-cross-origin" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe></div>'
       +'</div></div>';
   }
   return '<div class="wrap">'
@@ -7321,12 +7435,13 @@ function viewYoutubeNotes(){
     +crumbs([{label:'होम',href:'#/'},{label:'Youtube Notes'}])
     +'<div class="ytn-hero">'
     +keyBtn
+    +libBtn
     +'<h1 class="ytn-title">YouTube लेक्चर से <span class="ytn-hot">विस्तृत नोट्स</span></h1>'
     +'<p class="ytn-sub">लिंक डालिए, video ke important points apne words me likhein — har note subject ke saath save hota hai, baad me ek jagah se padhein.</p>'
     +'<div class="ytn-seg">'
     +'<button type="button" class="seg'+(ytTab==='notes'?' on':'')+'" data-act="yt-tab" data-tab="notes">📝 नोट्स</button>'
     +'<button type="button" class="seg'+(ytTab==='pdf'?' on':'')+'" data-act="yt-tab" data-tab="pdf">📋 PDF के प्रश्न</button>'
-    +'<button type="button" class="seg'+(ytTab==='mine'?' on':'')+'" data-act="yt-tab" data-tab="mine">📖 मेरे नोट्स <span class="ytn-badge">'+total+'</span></button>'
+    +'<button type="button" class="seg'+(ytTab==='mine'?' on':'')+'" data-act="yt-tab" data-tab="mine">📖 Notes & Questions <span class="ytn-badge">'+total+'</span></button>'
     +'</div></div>'
     +ytBody
     +'</div>';
@@ -7335,7 +7450,13 @@ function ytVidId(u){
   var m=String(u).match(/[?&]v=([A-Za-z0-9_-]{6,})/);
   if(m)return m[1];
   m=String(u).match(/youtu\.be\/([A-Za-z0-9_-]{6,})/);
+  if(m)return m[1];
+  m=String(u).match(/youtube\.com\/(?:shorts|embed|live|v)\/([A-Za-z0-9_-]{6,})/);
   return m?m[1]:'';
+}
+function ytCanonUrl(u){
+  var id=ytVidId(u);
+  return id?('https://www.youtube.com/watch?v='+id):String(u);
 }
 function ytTsSec(u){
   var m=String(u).match(/[?&]t=([\dhms]+)/i);
@@ -7352,6 +7473,7 @@ function ytApiMsg(err){
   if(!err)return 'Network error — internet check karein';
   if(err.code===401||err.code===403)return 'API key sahi nahi hai — key dobara set karein';
   if(err.code===429)return 'Rate limit — thodi der baad dobara try karein';
+  if(/Unsupported MIME type|text\/html/i.test(String(err.msg||'')))return 'Video process nahi hua — link ka video PUBLIC aur embed-allowed hona chahiye. Doosra video link try karein (ya1 min baad retry).';
   return err.msg||('Error '+(err.code||'')+' — dobara koshish karein');
 }
 function ytBuildNotesPrompt(url){
@@ -7372,6 +7494,7 @@ function ytBuildNotesPrompt(url){
     ?'Handwritten casual notes jaise student ne khud likhe ho (apne shabdon me, thoda informal)'
     :'Formal printed-book style (structured, saaf-suthra, chapter jaisa)';
   var p='Tu ek experienced teacher hai. Diye gaye YouTube lecture ke detailed notes bana.\n';
+  p+='Math ko hamesha PLAIN TEXT me likho: koi LaTeX nahi, koi dollar ($) signs nahi, koi \\frac \\times \\div jaise commands nahi — normal symbols likho (× ÷ ≈ ≤ ≥, a/b, ^2).\n';
   if(ytRef&&ytRef.trim()){
     p+='\nREFERENCE STYLE (sabse important): user ne apna sample notes diya hai — notes BILKUL ISI type, style aur format me banane hain: headings ka andaz, bullets ka tarika, bhasha ka mix, tone, layout — jis tarah sample me likha hai waisa hi.\n';
     p+='---REFERENCE START---\n'+String(ytRef).trim().slice(0,4000)+'\n---REFERENCE END---\n';
@@ -7381,7 +7504,7 @@ function ytBuildNotesPrompt(url){
   p+='Style: '+tone+'.\n';
   p+='Includes: '+(inc.length?inc.join('; '):'sirf main points')+'.\n';
   if(ytPart==='part')p+='Dhyan do: sirf video ka main content notes me aaye, filler/intro/ads chhodo.\n';
-  p+='Format: clean Markdown — #/##/### headings, **bold**, bullets, numbered steps. Tables mat use karo.';
+  p+='Format: clean Markdown — #/##/### headings, **bold**, bullets, numbered steps. Tables mat use karo. Har heading ke andar1-2 SABSE important lines poori **bold** me likh.';
   p+='\nNotes ke bilkul end me ek alag line rakho (watermark): Ayush~Prep · YouTube Notes';
   return p;
 }
@@ -7408,7 +7531,50 @@ function ytInline(s){
       return '<a href="'+href+'" target="_blank" rel="noopener">'+txt+'</a>';
     });
 }
-function ytMdToHtml(t){
+function ytTsToSec(ts){
+  var p=String(ts).split(':'),sec=0;
+  for(var i=0;i<p.length;i++){ sec=sec*60+(parseInt(p[i],10)||0); }
+  return sec;
+}
+function ytMathClean(t){
+  t=String(t==null?'':t);
+  if(t.indexOf('$')<0&&t.indexOf('\\')<0)return t;
+  t=t.replace(/\$\$([\s\S]+?)\$\$/g,'$1');
+  t=t.replace(/\$([^$]+)\$/g,'$1');
+  for(var yi=0;yi<5;yi++){
+    var yb=t;
+    t=t.replace(/\\frac\s*\{([^{}]*)\}\s*\{([^{}]*)\}/g,'$1/$2');
+    t=t.replace(/\\text\s*\{([^{}]*)\}/g,'$1');
+    t=t.replace(/\\mathbf\s*\{([^{}]*)\}/g,'$1');
+    t=t.replace(/\\mathrm\s*\{([^{}]*)\}/g,'$1');
+    t=t.replace(/\\mathit\s*\{([^{}]*)\}/g,'$1');
+    t=t.replace(/\\textbf\s*\{([^{}]*)\}/g,'$1');
+    t=t.replace(/\\sqrt\s*\{([^{}]*)\}/g,'√$1');
+    t=t.replace(/\\[A-Za-z]+\s*\{([^{}]*)\}/g,'$1');
+    if(t===yb)break;
+  }
+  t=t.replace(/\^\{(\d)\}/g,function(m,d){return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+d);});
+  t=t.replace(/\^(\d)/g,function(m,d){return '⁰¹²³⁴⁵⁶⁷⁸⁹'.charAt(+d);});
+  t=t.replace(/_\{([^{}]*)\}/g,'$1');
+  t=t.replace(/_([A-Za-z0-9])/g,'$1');
+  var ymap={'\\times':'×','\\div':'÷','\\pm':'±','\\approx':'≈','\\neq':'≠','\\leq':'≤','\\geq':'≥','\\cdot':'·','\\to':'→','\\infty':'∞','\\angle':'∠','\\perp':'⊥','\\%':'%'};
+  for(var yk in ymap){ if(t.indexOf(yk)>=0) t=t.split(yk).join(ymap[yk]); }
+  t=t.replace(/\\left|\\right/g,'');
+  t=t.replace(/\\\\/g,' ');
+  t=t.replace(/~/g,' ');
+  t=t.replace(/\\([A-Za-z]+)/g,'$1');
+  t=t.replace(/\\([^\w\s])/g,'$1');
+  t=t.replace(/\\\s+/g,' ');
+  return t;
+}
+function ytMdToHtml(t,base){
+  t=ytMathClean(t);
+  if(base){
+    var bsep=String(base).indexOf('?')>=0?'&':'?';
+    t=String(t).replace(/(^|[^\[\]\w])((?:\u25b6|\u23f1|\u23f0|Time:)?\s*)(\d{1,2}:\d{2}(?::\d{2})?)(?![\]\w])/g,function(mm,pre,sw,ts){
+      return pre+'[\u25b6 '+ts+']('+base+bsep+'t='+ytTsToSec(ts)+'s)';
+    });
+  }
   var esc2=function(s){return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');};
   var lines=esc2(t).split(/\r?\n/),out=[],inList=false;
   var closeList=function(){if(inList){out.push('</ul>');inList=false;}};
@@ -7432,6 +7598,23 @@ function ytMdToHtml(t){
   return out.join('');
 }
 function ytReaderBlock(){
+  if(ytReadId){
+    var yr=null,yra=ytList();
+    for(var yri=0;yri<yra.length;yri++){ if(yra[yri].id===ytReadId){yr=yra[yri];break;} }
+    if(yr){
+      var ypc=(ytPaper==='line'?'line':(ytPaper==='graph'?'graph':'plain'))+(ytSize==='big'?' big':'');
+      return '<div class="ytn-reader">'
+        +'<div class="ytn-rhead"><span class="ytn-rtitle">\ud83d\udcd6 '+esc(yr.title||'Saved Note')+'</span>'
+        +'<span class="ytn-rbtns">'
+        +'<button type="button" class="ytn-rbtn" data-act="yt-notepdf" data-id="'+esc(ytReadId)+'" title="PDF view">📄 PDF</button>'+'<button type="button" class="ytn-rbtn" data-act="yt-readclose">\u2190 \u0935\u093e\u092a\u0938</button>'
+        +'<button type="button" class="ytn-rbtn" data-act="yt-readclose" title="\u092c\u0902\u0926 \u0915\u0930\u0947\u0902" aria-label="\u092c\u0902\u0926 \u0915\u0930\u0947\u0902">\u2715</button>'
+        +'</span></div>'
+        +'<div class="ytn-paper '+ypc+'">'+ytMdToHtml(yr.note||'',yr.url||'')+'</div>'
+        +'<div class="ytn-rfoot"><span>\ud83d\udcbe Saved note</span>&nbsp;<span class="ytn-wmbrand">Ayush~Prep \u00b7 YouTube Notes</span></div>'
+        +'</div>';
+    }
+    ytReadId='';
+  }
   if(ytGen!=='done'||!ytGenText)return '';
   var pc=(ytPaper==='line'?'line':(ytPaper==='graph'?'graph':'plain'))+(ytSize==='big'?' big':'');
   return '<div class="ytn-reader">'
@@ -7440,15 +7623,16 @@ function ytReaderBlock(){
     +'<button type="button" class="ytn-rbtn" data-act="yt-gencopy">📋 Copy</button>'
     +'<button type="button" class="ytn-rbtn" data-act="yt-genclose" title="बंद करें" aria-label="बंद करें">✕</button>'
     +'</span></div>'
-    +'<div class="ytn-paper '+pc+'">'+ytMdToHtml(ytGenText)+'</div>'
-    +'<div class="ytn-rfoot"><span>✅ मेरे नोट्स में सेव हो गया</span>&nbsp;<button type="button" class="ytn-rbtn" data-act="yt-tab" data-tab="mine">मेरे नोट्स देखें</button><span class="ytn-wmbrand">Ayush~Prep · YouTube Notes</span></div>'
+    +'<div class="ytn-paper '+pc+'">'+ytMdToHtml(ytGenText,ytGenVidUrl)+'</div>'
+    +'<div class="ytn-rfoot"><span>✅ Notes & Questions में सेव हो गया</span>&nbsp;<button type="button" class="ytn-rbtn" data-act="yt-tab" data-tab="mine">Notes & Questions देखें</button><span class="ytn-wmbrand">Ayush~Prep · YouTube Notes</span></div>'
     +'</div>';
 }
 function ytGenerateNotes(url,subjId){
+  ytGenVidUrl=url||'';
   var body={
     contents:[{parts:[
-      {text:ytBuildNotesPrompt(url)},
-      {file_data:{file_uri:url}}
+      {text:ytBuildNotesPrompt(url)+'\nVideo URL: '+url},
+      {file_data:{file_uri:url,mime_type:'video/mp4'}}
     ]}],
     generationConfig:{temperature:0.5}
   };
@@ -7471,7 +7655,7 @@ function ytGenerateNotes(url,subjId){
     save();
     ytGen='done';
     render();
-    toast('Notes बन गए ✅ — मेरे नोट्स में सेव');
+    toast('Notes बन गए ✅ — Notes & Questions में सेव');
   }).catch(function(err){
     ytGen='idle';
     if(err&&(err.code===401||err.code===403))ytKeyState='invalid';
@@ -7501,13 +7685,15 @@ function ytParseQs(txt){
 function ytGenerateQs(sid,tid){
   var parts=[{inline_data:{mime_type:'application/pdf',data:ytPdfB64}}];
   var u=String(ytPdfUrlVal||'').trim();
-  if(u)parts.push({file_data:{file_uri:u}});
+  if(u){ u=ytCanonUrl(u); parts.push({file_data:{file_uri:u,mime_type:'video/mp4'}}); }
   var prompt='Diye gaye PDF se saare objective (multiple-choice) prashn nikalo aur STRICT JSON array me output karo.\n'
     +'Har element aisa ho: {"question":"...","options":["a","b","c","d"],"correct":0,"explanation":"...","hint":"...","videoTimestamp":null}\n'
     +'- correct = sahi option ka0-based index.\n'
     +'- options4 (kam se kam2), sab non-empty.\n'
+    +'- Math ko plain text me likho: LaTeX, dollar signs aur \\frac \\times jaise commands nahi — × ÷ ≈ / use karo.\n'
     +(u?'- Video link di hai: har prashn ka videoTimestamp = us sawal ka video me aane ka time seconds me (andaza lagao; na ho to null).\n':'- videoTimestamp hamesha null rakho.\n')
     +'- explanation = chhota sa reason; hint = chhota clue.\n'
+    +'- LANGUAGE: saara output (question, options, explanation, hint) SIRF '+(ytPdfLang==='en'?'English':'Hindi (Devanagari)')+' me likho.\n'
     +'- Output me sirf JSON array — koi aur text, koi markdown fence nahi.';
   parts.push({text:prompt});
   var body={contents:[{parts:parts}],generationConfig:{temperature:0.1}};
@@ -7523,24 +7709,39 @@ function ytGenerateQs(sid,tid){
     var txt=ps.map(function(pp){return pp.text||'';}).join('');
     var qs=ytParseQs(txt);
     if(!qs.length)throw {code:0,msg:'AI se valid prashn nahi mile — dobara koshish karein'};
-    var tp=containerOf(getTopic(sid,tid),null);
-    if(!Array.isArray(tp.questions))tp.questions=[];
     var saved=[];
     qs.forEach(function(q){
       var item={id:uid(),question:q.question,options:q.options,correct:q.correct,
         explanation:q.explanation,hint:q.hint,difficulty:'medium',createdAt:Date.now()};
       if(u)item.ytUrl=u;
       if(q.videoTimestamp!==null&&q.videoTimestamp!==undefined)item.ytTime=q.videoTimestamp;
-      tp.questions.push(item);
       saved.push(item);
     });
+    var yqrecs=[];
+    if(saved.length<=25){
+      var yqrec={id:uid(),pdf:ytPdfName||'PDF Questions',url:u,subject:sid,topic:tid,questions:saved,qids:saved.map(function(qq){return qq.id;}),createdAt:Date.now()};
+      ytQLibList().push(yqrec);
+      yqrecs.push(yqrec);
+    }else{
+      var ybase=String(ytPdfName||'PDF Questions');
+      for(var ycI=0;ycI<saved.length;ycI+=25){
+        var ychunk=saved.slice(ycI,ycI+25);
+        var ykr={id:uid(),pdf:ybase+' · Test'+(yqrecs.length+1),url:u,subject:sid,topic:tid,questions:ychunk,qids:ychunk.map(function(qq){return qq.id;}),createdAt:Date.now()};
+        ytQLibList().push(ykr);
+        yqrecs.push(ykr);
+      }
+    }
+    ytLastLibId=yqrecs[0].id;
     save();
     ytPdfResult=saved;
     ytPracSid=sid;
     ytPracTid=tid;
     ytPdfState='done';
+    var ysn=ytSavePaperNote();
+    ytSaved=true;
+    try{localStorage.setItem('yt:pdfres',JSON.stringify({r:saved,sid:sid,tid:tid,name:ytPdfName||'',sn:ysn,at:Date.now()}));}catch(e){}
     render();
-    toast(saved.length+' prashn bank me jud gaye 🎉');
+    toast(yqrecs.length>1?(saved.length+' prashn → '+yqrecs.length+' tests (25-25) Library me save 🎉'):(saved.length+' prashn bank me jud gaye 🎉 — Notes & Questions me save'));
   }).catch(function(err){
     ytPdfState='idle';
     if(err&&(err.code===401||err.code===403))ytKeyState='invalid';
@@ -7556,42 +7757,444 @@ function ytPdfResultBlock(){
     return '<li><b>'+esc(q.question)+'</b><span class="yr-ans">✓ '+esc(q.options[q.correct]||'')+'</span></li>';
   }).join('');
   return '<div class="ytn-result">'
-    +'<div class="ytn-rhead">✅ '+ytPdfResult.length+' prashn bank me jud gaye &nbsp;<span class="yr-path">'+esc(ys?ys.name:'')+' › '+esc(yt?yt.name:'')+'</span></div>'
+    +'<div class="ytn-rhead">'+(ytPdfResult.length>25?('✅ '+ytPdfResult.length+' prashn → '+Math.ceil(ytPdfResult.length/25)+' tests (25-25) Library me save'):('✅ '+ytPdfResult.length+' prashn bank me jud gaye'))+' &nbsp;<span class="yr-path">'+esc(ys?ys.name:'')+' › '+esc(yt?yt.name:'')+'</span></div>'
     +'<ol class="yr-list">'+list+'</ol>'
     +(ytPdfResult.length>10?'<div class="yr-more">+ '+(ytPdfResult.length-10)+' aur…</div>':'')
-    +'<button type="button" class="ytn-gen blue" data-act="yt-practice">▶ अभी Practice करें</button>'
+    +(ytSaved?'<button type="button" class="ytn-gen" disabled style="opacity:.6">✓ Saved</button>'
+      :'<button type="button" class="ytn-gen" data-act="yt-save">💾 Save</button>')
+    +'<button type="button" class="ytn-gen" data-act="yt-pdfopen">📖 PDF खोलें</button>'
+    +'<button type="button" class="ytn-gen blue" data-act="ytpdf-dl">⬇️ Download PDF</button>'
+    +(ytPdfResult.length>25
+      ?(function(){var pb='';var pbc=Math.ceil(ytPdfResult.length/25);for(var ypI=0;ypI<pbc;ypI++){var pc=Math.min(25,ytPdfResult.length-ypI*25);pb+='<button type="button" class="ytn-gen blue" data-act="yt-practice" data-ytp="'+ypI+'">▶ Test'+(ypI+1)+' ('+pc+' prashn)</button>';}return pb;})()
+      :'<button type="button" class="ytn-gen blue" data-act="yt-practice">▶ अभी Practice करें</button>')
     +'</div>';
+}
+function ytBuildPdf(imgs){
+  var enc=(typeof TextEncoder!=='undefined')?new TextEncoder():{encode:function(s){var a=new Uint8Array(s.length);for(var i=0;i<s.length;i++)a[i]=s.charCodeAt(i)&255;return a;}};
+  var chunks=[],off=0;
+  function put(x){var b=(typeof x==='string')?enc.encode(x):x;chunks.push(b);off+=b.length;}
+  var N=imgs.length;
+  var imgBase=3+2*N;
+  var size=imgBase+N;
+  var offsets=new Array(size);
+  function obj(num,body,stream){
+    offsets[num]=off;
+    put(num+' 0 obj\n'+body+'\n');
+    if(stream){put('stream\n');put(stream);put('\nendstream\n');}
+    put('endobj\n');
+  }
+  function pad(v){v=String(v);while(v.length<10)v='0'+v;return v;}
+  put('%PDF-1.4\n');
+  obj(1,'<< /Type /Catalog /Pages 2 0 R >>');
+  var kids=[];
+  for(var k=0;k<N;k++)kids.push((3+2*k)+' 0 R');
+  obj(2,'<< /Type /Pages /Kids ['+kids.join(' ')+'] /Count '+N+' >>');
+  for(var k=0;k<N;k++){
+    obj(3+2*k,'<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /XObject << /Im0 '+(imgBase+k)+' 0 R >> >> /Contents '+(4+2*k)+' 0 R >>');
+    var cs='q 595 0 0 842 0 0 cm /Im0 Do Q';
+    obj(4+2*k,'<< /Length '+cs.length+' >>',enc.encode(cs));
+  }
+  for(var k=0;k<N;k++){
+    var im=imgs[k];
+    obj(imgBase+k,'<< /Type /XObject /Subtype /Image /Width '+im.w+' /Height '+im.h+' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length '+im.bytes.length+' >>',im.bytes);
+  }
+  var xref=off;
+  put('xref\n0 '+size+'\n');
+  put('0000000000 65535 f \n');
+  for(var num=1;num<size;num++){put(pad(offsets[num])+' 00000 n \n');}
+  put('trailer\n<< /Size '+size+' /Root 1 0 R >>\nstartxref\n'+xref+'\n%%EOF\n');
+  return new Blob(chunks,{type:'application/pdf'});
+}
+function ytSavePaperNote(){
+  if(!ytPdfResult||!ytPdfResult.length||!ytPracSid)return null;
+  var ytext=ytPdfResult.map(function(qq,qi){
+    var ln=(qi+1)+'. '+qq.question;
+    (Array.isArray(qq.options)?qq.options:[]).forEach(function(o,oi){ln+='\n    '+String.fromCharCode(65+oi)+'. '+o+((qq.correct===oi)?'  ✓':'');});
+    if(qq.explanation)ln+='\n    व्याख्या: '+qq.explanation;
+    return ln;
+  }).join('\n\n');
+  var ytitle=(ytPdfName||'PDF Questions')+' — Prashn';
+  var arr=ytList(),found=null;
+  for(var i=0;i<arr.length;i++){if(arr[i].title===ytitle&&arr[i].subject===ytPracSid){found=arr[i];break;}}
+  if(found){found.note=ytext;found.createdAt=Date.now();}
+  else{found={id:uid(),title:ytitle,note:ytext,subject:ytPracSid,createdAt:Date.now()};arr.push(found);}
+  save();
+  return found.id;
+}
+var ytPdfVState={imgs:[],name:''};
+function ytPdfViewerOpen(imgs,name){
+  try{
+    ytPdfVState={imgs:imgs||[],name:name||'questions'};
+    var root=document.getElementById('pdfvRoot');
+    if(!root){root=document.createElement('div');root.id='pdfvRoot';document.body.appendChild(root);}
+    var dark='';
+    try{dark=(localStorage.getItem('yt:pdfdark')==='1')?' dark':'';}catch(e){}
+    var eyeNow=!!(window.EyeComfort&&window.EyeComfort.get());
+    var fname=String(name||'questions').replace(/[^\w\u0900-\u097F]+/g,'_').slice(0,40);
+    var pages='';
+    for(var i=0;i<ytPdfVState.imgs.length;i++){
+      var im=ytPdfVState.imgs[i];
+      pages+='<img alt="PDF page" src="'+(im.durl||'')+'">';
+    }
+    root.innerHTML='<div class="pdfv'+dark+'" role="dialog" aria-label="PDF viewer">'
+      +'<div class="pdfv-bar"><span class="pdfv-title">📄 '+esc(fname)+'.pdf</span>'
+      +'<span class="pdfv-tools">'
+      +'<button type="button" class="pdfv-btn" data-act="pdfv-dark">'+(dark?'☀️ Light mode':'🌙 Dark mode')+'</button>'
+      +'<button type="button" class="pdfv-btn'+(eyeNow?' on':'')+'" data-act="pdfv-eye">'+(eyeNow?'👁 Eye Comfort ✓':'👁 Eye Comfort')+'</button>'
+      +'<button type="button" class="pdfv-btn" data-act="pdfv-dl">⬇️ Download</button>'
+      +'<button type="button" class="pdfv-btn pdfv-x" data-act="pdfv-close" title="बंद करें">✕</button>'
+      +'</span></div>'
+      +'<div class="pdfv-pages">'+pages+'</div></div>';
+  }catch(err){ toast('PDF view nahi khula: '+((err&&err.message)||err),true); }
+}
+function ytCanvasPages(lines){
+  try{
+    var W=1240,H=1754,M=95;
+    var probe=document.createElement('canvas');
+    var pctx=probe.getContext&&probe.getContext('2d');
+    if(!pctx||!pctx.measureText||!probe.toDataURL)return null;
+    function measure(txt,font){try{pctx.font=font;var w=pctx.measureText(txt);return (w&&w.width)||String(txt).length*8;}catch(e){return String(txt).length*8;}}
+    function wrap(txt,font,max){
+      var words=String(txt).split(' '),out=[],line='';
+      for(var i=0;i<words.length;i++){
+        var t=line?line+' '+words[i]:words[i];
+        if(measure(t,font)<=max||!line){line=t;}else{out.push(line);line=words[i];}
+      }
+      if(line)out.push(line);
+      return out.length?out:[''];
+    }
+    var pages=[],cur=[],y=M;
+    for(var i=0;i<lines.length;i++){
+      var L=lines[i];
+      var font=(L.b?'bold ':'')+L.s+'px sans-serif';
+      var segs=wrap(L.t,font,W-2*M);
+      var lh=Math.round(L.s*1.5);
+      var gap=(i===0?0:L.g);
+      if(y+gap+segs.length*lh>H-M&&cur.length){pages.push(cur);cur=[];y=M;}
+      y+=gap;
+      cur.push({segs:segs,font:font,lh:lh,y0:y,c:L.c});
+      y+=segs.length*lh;
+    }
+    if(cur.length)pages.push(cur);
+    if(!pages.length)return null;
+    var imgs=[];
+    for(var p=0;p<pages.length;p++){
+      var cv=document.createElement('canvas');
+      cv.width=W;cv.height=H;
+      var cx=cv.getContext('2d');
+      cx.fillStyle='#ffffff';cx.fillRect(0,0,W,H);
+      var pg=pages[p];
+      for(var r=0;r<pg.length;r++){
+        var row=pg[r];
+        cx.font=row.font;cx.fillStyle=row.c;cx.textBaseline='top';
+        for(var sgi=0;sgi<row.segs.length;sgi++)cx.fillText(row.segs[sgi],M,row.y0+sgi*row.lh);
+      }
+      var durl=String(cv.toDataURL('image/jpeg',0.92));
+      var b64=durl.indexOf(',')>=0?durl.split(',')[1]:'';
+      var bin=atob(b64);
+      var arr=new Uint8Array(bin.length);
+      for(var bi=0;bi<bin.length;bi++)arr[bi]=bin.charCodeAt(bi);
+      imgs.push({bytes:arr,w:W,h:H,durl:durl});
+    }
+    return imgs;
+  }catch(e){ return null; }
+}
+function ytNotePdfOpen(n){
+  try{
+    if(!n){toast('Note nahi mila',true);return;}
+    var date=new Date().toLocaleDateString('en-GB');
+    var lines=[
+      {t:'AYUSH~PREP',s:36,b:true,c:'#c0392b',g:0},
+      {t:'Youtube Notes',s:26,b:true,c:'#0f172a',g:8},
+      {t:String(n.title||'Notes')+'  ·  '+date,s:17,c:'#475569',g:6},
+      {t:'- - - - - - - - - - - - - - - - - - - -',s:16,c:'#94a3b8',g:12}
+    ];
+    var txt=ytMathClean(String(n.note||'')).replace(/\r/g,'');
+    txt.split('\n').forEach(function(raw){
+      var isH=/^#{1,6}\s/.test(raw);
+      var t=raw.replace(/^#{1,6}\s*/,'');
+      t=t.replace(/\*\*([^*]+)\*\*/g,'$1').replace(/__([^_]+)__/g,'$1');
+      t=t.replace(/\*([^*]+)\*/g,'$1');
+      t=t.replace(/`([^`]+)`/g,'$1');
+      t=t.replace(/\[([^\]]+)\]\([^)]*\)/g,'$1');
+      t=t.replace(/^\s*[-*+\u2022]\s+/,'\u2022 ');
+      t=t.replace(/\s+$/,'');
+      if(!t.replace(/^\u2022\s*/,'').trim())return;
+      if(isH)lines.push({t:t,s:19,b:true,c:'#0f172a',g:9});
+      else lines.push({t:t,s:16,c:'#334155',g:4});
+    });
+    lines.push({t:'Ayush~Prep · '+date,s:15,c:'#94a3b8',g:22});
+    var imgs=ytCanvasPages(lines);
+    if(!imgs){toast('PDF nahi ban paya',true);return;}
+    ytPdfViewerOpen(imgs,String(n.title||'note'));
+  }catch(err){ toast('PDF view nahi khula: '+((err&&err.message)||err),true); }
+}
+function ytDlPaper(lib,subj,tp,qs,mode){
+  try{
+    var date=new Date().toLocaleDateString('en-GB');
+    var lines=[
+      {t:'AYUSH~PREP',s:36,b:true,c:'#c0392b',g:0},
+      {t:'AI Question Paper',s:26,b:true,c:'#0f172a',g:8},
+      {t:(lib.pdf||'Questions')+'  ·  '+date,s:17,c:'#475569',g:6},
+      {t:((subj&&subj.name)||'')+(tp?' \u203a '+tp.name:'')+'  ·  '+qs.length+' prashn',s:17,c:'#475569',g:3},
+      {t:'- - - - - - - - - - - - - - - - - - - -',s:16,c:'#94a3b8',g:12}
+    ];
+qs.forEach(function(q,k){
+      lines.push({t:(k+1)+'. '+ytMathClean(q.question),s:20,b:true,c:'#0f172a',g:14});
+      var opts=Array.isArray(q.options)?q.options:[];
+      if(opts.length){
+        var abc='ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        opts.forEach(function(o,oi){
+          var right=(q.correct===oi);
+          lines.push({t:'    '+abc[oi]+'. '+ytMathClean(o)+(right?'  ✓':''),s:18,c:right?'#15803d':'#334155',g:3});
+        });
+      }else if(q.parts&&q.parts.length){
+        q.parts.forEach(function(p){lines.push({t:'    '+p,s:18,c:'#334155',g:3});});
+      }
+    });
+        lines.push({t:'Ayush~Prep · '+date,s:15,c:'#94a3b8',g:22});
+    var imgs=ytCanvasPages(lines);
+    if(!imgs){toast('Download is browser me nahi — print karein',true);return;}
+if(mode==='open'){ ytPdfViewerOpen(imgs,String(lib.pdf||'questions')); return; }
+    var blob=ytBuildPdf(imgs);
+    var a=document.createElement('a');
+    a.href=URL.createObjectURL(blob);
+    a.download=String(lib.pdf||'questions').replace(/[^\w\u0900-\u097F]+/g,'_').slice(0,40)+'.pdf';
+    document.body.appendChild(a);
+    a.click();
+    var href=a.href;
+    a.remove();
+    setTimeout(function(){try{URL.revokeObjectURL(href);}catch(e){}},8000);
+    toast('⬇️ PDF download shuru — file Downloads me jayegi');
+    }catch(err){
+    toast('Download nahi hua: '+((err&&err.message)||err),true);
+  }
 }
 function ytValidateKey(k){
   if(!k){ ytKeyState='none'; render(); return; }
-  var done=function(ok){ ytKeyState=ok?'active':'invalid'; render(); };
+  var done=function(ok){ ytKeyState=ok?'active':'invalid'; render(); if(ok)toast('Gemini API Key ✓ Active'); else toast('Gemini API Key invalid — key check karein',true); };
   try{
     fetch('https://generativelanguage.googleapis.com/v1beta/models?key='+encodeURIComponent(k))
       .then(function(r){ done(!!r.ok); })
       .catch(function(){ done(false); });
   }catch(e){ done(false); }
 }
-function openYtKeyModal(){
+function ykProvKey(p){ return p==='gemini'?ytKey:(p==='groq'?ytGKey:ytORKey); }
+function ykProvLabel(p){ return p==='gemini'?'Gemini API Key':(p==='groq'?'Groq API Key':'OpenRouter API Key'); }
+function ykProvPh(p){ return p==='gemini'?'AIza…':(p==='groq'?'gsk_…':'sk-or-v1-…'); }
+function ykProvHelp(p){
+  var base;
+  if(p==='groq')base='console.groq.com se mili key (gsk_…). Ye key Chat Box ke liye hai — video/PDF wale features Gemini use karte hain. Key sirf isi browser me save hoti hai.';
+  else if(p==='openrouter')base='openrouter.ai se mili key (sk-or-…). Ye key Chat Box ke liye hai — video/PDF wale features Gemini use karte hain. Key sirf isi browser me save hoti hai.';
+  else base='Google AI Studio se mili API key. Key sirf isi browser me save hoti hai — kisi server par nahi. Key sahi hone par upar "✅ Active" dikhega.';
+  return base;
+}
+function ykHelpHtml(p){
+  var st=p==='gemini'?ytKeyState:(p==='groq'?ytGState:ytORState);
+  return esc(ykProvHelp(p))+(st==='active'?' <b style="color:#16a34a">✅ Key active hai</b><span class="yk-dot"></span>':'');
+}
+function ykValidateKeyP(p,k){
+  var url=p==='groq'?'https://api.groq.com/openai/v1/models':'https://openrouter.ai/api/v1/key';
+  var done=function(ok){
+    if(p==='groq')ytGState=ok?'active':'invalid'; else ytORState=ok?'active':'invalid';
+    render();
+    if(ok)toast(ykProvLabel(p)+' ✓ Active');
+    else toast(ykProvLabel(p)+' invalid — key check karein',true);
+  };
+  try{
+    fetch(url,{headers:{'Authorization':'Bearer '+k}})
+      .then(function(r){ done(!!r.ok); })
+      .catch(function(){ done(false); });
+  }catch(e){ done(false); }
+}
+function openYtKeyModal(prov){
+  ykSelProv=prov||'gemini';
   openNameModal({
     title:'API Key सेट करें',
-    label:'Gemini API Key',
-    placeholder:'AIza…',
-    value:ytKey,
+    label: ykProvLabel(ykSelProv),
+    placeholder: ykProvPh(ykSelProv),
+    value: ykProvKey(ykSelProv),
     cta:'सेट करें',
-    extra:'<div class="field"><label>Google AI Studio se mili API key. Key sirf isi browser me save hoti hai — kisi server par nahi. Key sahi hone par upar "✅ Active" dikhega.</label></div>',
+    extra:'<div class="yk-chips">'
+      +'<button type="button" class="chip'+(ykSelProv==='gemini'?' on':'')+'" data-act="yk-prov" data-p="gemini">Gemini</button>'
+      +'<button type="button" class="chip'+(ykSelProv==='groq'?' on':'')+'" data-act="yk-prov" data-p="groq">Groq</button>'
+      +'<button type="button" class="chip'+(ykSelProv==='openrouter'?' on':'')+'" data-act="yk-prov" data-p="openrouter">OpenRouter</button>'
+      +'</div>'
+      +'<div class="field"><label id="ykHelp">'+ykHelpHtml(ykSelProv)+'</label></div>',
     onSave:function(v){
       var k=String(v==null?'':v).trim();
       if(!k){ toast('API key daalein',true); return false; }
       if(k.length<20){ toast('API key bahut chhoti hai — poori key paste karein',true); return false; }
-      ytKey=k;
-      try{ localStorage.setItem('yt:apikey',k); }catch(e){}
-      ytKeyState='checking';
+      if(ykSelProv==='groq'&&k.indexOf('gsk_')!==0){ toast('Groq key gsk_ se shuru hoti hai',true); return false; }
+      if(ykSelProv==='openrouter'&&k.indexOf('sk-or-')!==0){ toast('OpenRouter key sk-or- se shuru hoti hai',true); return false; }
+      if(ykSelProv==='gemini'){
+        ytKey=k;
+        try{ localStorage.setItem('yt:apikey',k); }catch(e){}
+        ytKeyState='checking';
+        render();
+        setTimeout(function(){ ytValidateKey(k); },50);
+        return;
+      }
+      if(ykSelProv==='groq'){
+        ytGKey=k;
+        try{ localStorage.setItem('yt:groqkey',k); }catch(e){}
+        ytGState='checking';
+        render();
+        setTimeout(function(){ ykValidateKeyP('groq',k); },50);
+        return;
+      }
+      ytORKey=k;
+      try{ localStorage.setItem('yt:orkey',k); }catch(e){}
+      ytORState='checking';
       render();
-      setTimeout(function(){ ytValidateKey(k); },50);
+      setTimeout(function(){ ykValidateKeyP('openrouter',k); },50);
     }
   });
   var ki=document.getElementById('nameInp');
   if(ki){ ki.type='password'; ki.autocomplete='off'; ki.spellcheck=false; }
+}
+function viewLibrary(){
+  var notes=ytList(),libs=ytQLibList(),qsTotal=0;
+  libs.forEach(function(l){qsTotal+=(l.qids||[]).length;});
+  var body='';
+  if(libView==='notes'){
+    if(!libSubj){
+      var allS=DB.subjects||[];
+      body='<div class="row" style="gap:10px;margin:2px 0 14px;flex-wrap:wrap"><button type="button" class="btn" data-act="lib-back">← वापस</button>'
+        +'<button type="button" class="btn primary" data-act="lib-gonotes">＋ Youtube Notes में</button></div>'
+        +'<div class="lib-subjgrid">'+allS.map(function(s){
+            var cnt=0;notes.forEach(function(b){if(b.subject===s.id)cnt++;});
+            return '<button type="button" class="lib-subjcard" data-act="lib-subj" data-sid="'+esc(s.id)+'">'
+              +'<span class="lib-subjico">'+esc(s.icon||'📘')+'</span>'
+              +'<b>'+esc(s.name)+'</b><span class="lib-count">'+cnt+' notes</span></button>';
+          }).join('')+'</div>';
+    }else{
+      var ss=getSubject(libSubj);
+      var mine=notes.filter(function(b){return b.subject===libSubj;});
+      body='<div class="row" style="gap:10px;margin:2px 0 14px;flex-wrap:wrap"><button type="button" class="btn" data-act="lib-subjback">← सभी विषय</button>'
+        +'<button type="button" class="btn primary" data-act="lib-gonotes">＋ Youtube Notes में</button></div>'
+        +'<div class="lib-subjhead">'+esc(ss?((ss.icon||'📘')+' '+ss.name):'विषय')+' <span class="lib-count">'+mine.length+' notes</span></div>'
+        +(mine.length?('<div class="lib-list">'+mine.slice().reverse().map(function(b){
+            var s=getSubject(b.subject);
+            return '<div class="lib-row"><div class="lib-rowmain"><b>'+esc(b.title)+'</b>'
+              +'<span class="lib-sub">'+esc(s?((s.icon||'')+' '+s.name):'—')+' · '+new Date(b.createdAt||Date.now()).toLocaleDateString('en-GB')+'</span>'
+              +'<span class="lib-snip">'+esc(ytMathClean(String(b.note||'')).replace(/\s+/g,' ').slice(0,140))+'</span></div>'
+              +'<button type="button" class="btn soft" data-act="yt-notepdf" data-id="'+esc(b.id)+'" title="PDF view">📄 PDF</button>'
+              +'<button type="button" class="btn primary" data-act="yt-readnote" data-id="'+esc(b.id)+'">📖 खोलें</button></div>';
+          }).join('')+'</div>')
+          :emptyState('📖','इस विषय में कोई note नहीं','Is vishay ke notes banane ke liye Youtube Notes jayein.','<button type="button" class="btn primary" data-act="lib-gonotes">Youtube Notes जाएँ</button>'));
+    }
+  }else if(libView==='qs'){
+    if(!libSubj){
+      var allS2=DB.subjects||[];
+      body='<div class="row" style="gap:10px;margin:2px 0 14px;flex-wrap:wrap"><button type="button" class="btn" data-act="lib-back">← वापस</button>'
+        +'<button type="button" class="btn primary" data-act="lib-gopdf">＋ PDF से नए बनाएँ</button>'
+        +'<button type="button" class="btn" data-act="qs-demo">🧪 Demo PDF</button></div>'
+        +'<div class="lib-subjgrid">'+allS2.map(function(s){
+            var cnt=0;libs.forEach(function(l){if(l.subject===s.id)cnt++;});
+            return '<button type="button" class="lib-subjcard" data-act="lib-subj" data-sid="'+esc(s.id)+'">'
+              +'<span class="lib-subjico">'+esc(s.icon||'📘')+'</span>'
+              +'<b>'+esc(s.name)+'</b><span class="lib-count">'+cnt+' sets</span></button>';
+          }).join('')+'</div>';
+    }else{
+      var qsub=getSubject(libSubj);
+      var mylibs=libs.filter(function(l){return l.subject===libSubj;});
+      body='<div class="row" style="gap:10px;margin:2px 0 14px;flex-wrap:wrap"><button type="button" class="btn" data-act="lib-subjback">← सभी विषय</button>'
+        +'<button type="button" class="btn primary" data-act="lib-gopdf">＋ PDF से नए बनाएँ</button></div>'
+        +'<div class="lib-subjhead">'+esc(qsub?((qsub.icon||'📘')+' '+qsub.name):'विषय')+' <span class="lib-count">'+mylibs.length+' sets</span></div>'
+        +(mylibs.length?('<div class="lib-list">'+mylibs.slice().reverse().map(function(l){
+            var s=getSubject(l.subject),tp=null;
+            if(s)for(var i=0;i<(s.topics||[]).length;i++)if(s.topics[i].id===l.topic){tp=s.topics[i];break;}
+            return '<div class="lib-row"><div class="lib-rowmain"><b>📕 '+esc(l.pdf||'PDF Questions')+'</b>'
+              +'<span class="lib-sub">'+esc(s?((s.icon||'')+' '+s.name):'')+' › '+esc(tp?tp.name:'')+' · '+(l.qids||[]).length+' prashn · '+new Date(l.createdAt||Date.now()).toLocaleDateString('en-GB')+'</span></div>'
+              +'<button type="button" class="btn" data-act="yt-pdfopen" data-id="'+esc(l.id)+'">📖 खोलें</button>'
+              +'<button type="button" class="btn primary" data-act="lib-practice" data-id="'+esc(l.id)+'">▶ Practice</button></div>';
+          }).join('')+'</div>')
+          :emptyState('❓','इस विषय में कोई generated questions नहीं','PDF के प्रश्न tab se PDF upload karke prashn banayein.','<button type="button" class="btn primary" data-act="lib-gopdf">PDF के प्रश्न जाएँ</button>'));
+    }
+  }else{
+    body='<div class="lib-cards">'
+      +'<button type="button" class="lib-card" data-act="lib-open" data-v="notes"><span class="lib-ico">📖</span><b>My Notes</b><span class="lib-count">'+notes.length+' notes</span><small>Sabhi saved notes — title, subject aur content ek jagah</small></button>'
+      +'<button type="button" class="lib-card" data-act="lib-open" data-v="qs"><span class="lib-ico">❓</span><b>Generated Questions</b><span class="lib-count">'+qsTotal+' prashn</span><small>PDF se bane prashn — topic-wise, seedha practice karo</small></button>'
+      +'</div>';
+  }
+  return '<div class="wrap">'
+    +crumbs([{label:'होम',href:'#/'},{label:'Youtube Notes',href:'#/yt-notes'},{label:'Library'}])
+    +'<div class="sec-head"><div><p class="eyebrow">Library</p><h1 class="h-sec">📚 Library</h1>'
+    +'<p class="p-sec">Aapke saved notes aur AI se banaye gaye prashn — ek jagah.</p></div></div>'
+    +body
+    +'</div>';
+}
+/* YT link preview: thumbnail + video duration (bina API key — IFrame API) */
+var ytPvId='',ytPvDurTxt='',ytPvApiState='',ytPvCbs=[],ytPvPlayer=null;
+var ytReadId='',ytGenVidUrl='';
+function ytPvDurSet(txt){ ytPvDurTxt=txt; var el=document.getElementById('ytLinkPvDur'); if(el)el.textContent=txt; }
+function ytPvApiCb(cb){
+  if(ytPvApiState==='ready'||ytPvApiState==='fail'){cb();return;}
+  ytPvCbs.push(cb);
+  if(ytPvApiState==='loading')return;
+  ytPvApiState='loading';
+  try{
+    var prev=window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady=function(){ try{if(prev)prev();}catch(e){} ytPvApiState='ready'; var q=ytPvCbs.slice(); ytPvCbs=[]; q.forEach(function(f){try{f();}catch(e){}}); };
+    var sc=document.createElement('script');
+    sc.src='https://www.youtube.com/iframe_api';
+    sc.async=true;
+    sc.onerror=function(){ ytPvApiState='fail'; var q=ytPvCbs.slice(); ytPvCbs=[]; q.forEach(function(f){try{f();}catch(e){}}); };
+    document.head.appendChild(sc);
+  }catch(e){ ytPvApiState='fail'; var q=ytPvCbs.slice(); ytPvCbs=[]; q.forEach(function(f){try{f();}catch(e){}}); }
+}
+function ytPvDurLoad(id){
+  if(!id)return;
+  ytPvApiCb(function(){
+    try{
+      if(!window.YT||!window.YT.Player){ if(ytPvId===id)ytPvDurSet('⏱ —'); return; }
+      var host=document.getElementById('ytPvHost');
+      if(!host){ host=document.createElement('div'); host.id='ytPvHost'; host.className='yt-pvhost'; document.body.appendChild(host); }
+      if(ytPvPlayer){ try{ytPvPlayer.destroy();}catch(e){} ytPvPlayer=null; }
+      host.innerHTML='';
+      var slot=document.createElement('div');
+      host.appendChild(slot);
+      ytPvPlayer=new window.YT.Player(slot,{width:'160',height:'90',videoId:id,playerVars:{autoplay:0,controls:0,playsinline:1,rel:0},events:{
+        onReady:function(ev){
+          try{ ev.target.cueVideoById(id); }catch(e){}
+          var tries=0;
+          var iv=setInterval(function(){
+            tries++;
+            var d=0;
+            try{ d=ev.target.getDuration()||0; }catch(e){}
+            if(d>0){
+              clearInterval(iv);
+              if(ytPvId===id){ var mm=Math.floor(d/60),ss=Math.floor(d%60); ytPvDurSet('⏱ '+mm+':'+(ss<10?'0':'')+ss); }
+            }else if(tries>=40){ clearInterval(iv); if(ytPvId===id)ytPvDurSet('⏱ —'); }
+          },400);
+        },
+        onError:function(){ if(ytPvId===id)ytPvDurSet('⏱ —'); }
+      }});
+    }catch(e){ if(ytPvId===id)ytPvDurSet('⏱ —'); }
+  });
+}
+function ytPvOnInput(val){
+  try{
+    var id=ytVidId(String(val||''));
+    var box=document.getElementById('ytLinkPv');
+    if(!box)return;
+    if(!id){ box.hidden=true; ytPvId=''; ytPvDurTxt=''; return; }
+    box.hidden=false;
+    var img=document.getElementById('ytLinkPvImg');
+    if(img){
+      var src='https://img.youtube.com/vi/'+id+'/hqdefault.jpg';
+      if(img.getAttribute('src')!==src){ img.setAttribute('src',src); img.style.display=''; }
+    }
+    if(id!==ytPvId){ ytPvId=id; ytPvDurSet('⏱ …'); ytPvDurLoad(id); }
+  }catch(e){}
+}
+function ytLinkPvHtml(){
+  var id=ytVidId(ytGenUrlVal||'');
+  var dur=ytPvDurTxt||'⏱ …';
+  return '<div class="yt-linkpv" id="ytLinkPv"'+(id?'':' hidden')+'>'
+    +'<div class="yt-linkpv-thumb"><img id="ytLinkPvImg" alt="Video thumbnail"'+(id?' src="https://img.youtube.com/vi/'+id+'/hqdefault.jpg"':'')+'><span class="yt-linkpv-play">▶</span></div>'
+    +'<div class="yt-linkpv-meta"><b>YouTube video</b><span class="yt-linkpv-dur" id="ytLinkPvDur">'+dur+'</span></div></div>';
 }
 function ytcap(){
   var a=document.getElementById('ytGenUrl'),b=document.getElementById('ytPdfUrl');
@@ -7655,6 +8258,7 @@ function viewYtNotesForm(){
     +'<div class="ytn-linkrow"><span class="ytn-yticon">▶</span>'
     +'<input id="ytGenUrl" type="url" spellcheck="false" placeholder="https://www.youtube.com/watch?v=…" value="'+esc(ytGenUrlVal)+'">'
     +'<button type="button" class="ytn-copy" data-act="yt-copy" data-for="ytGenUrl" title="Link कॉपी करें" aria-label="Link कॉपी करें">⧉</button></div>'
+    +ytLinkPvHtml()
     +'<div class="ytn-flabel">Subject (नोट्स कहाँ सेव होंगी)</div>'
     +'<div class="ytn-incs">'+DB.subjects.map(function(s){
         return '<button type="button" class="ysub'+(ytSubjSel===s.id?' on':'')+'" data-act="yt-gsubj" data-sid="'+esc(s.id)+'">'+esc(s.icon||'📘')+' '+esc(s.name)+'</button>';
@@ -7708,11 +8312,13 @@ function viewYtPdf(){
     +'<div class="ytn-incs">'+DB.subjects.map(function(s){
         return '<button type="button" class="ysub'+(ytPdfSubj===s.id?' on':'')+'" data-act="yt-psubj" data-sid="'+esc(s.id)+'">'+esc(s.icon||'📘')+' '+esc(s.name)+'</button>';
       }).join('')+'</div>'
-    +(ypTopics.length?('<div class="ytn-flabel">Topic — प्रश्न कहाँ जाएँगे</div>'
-    +'<div class="ytn-incs">'+ypTopics.map(function(t){
-        return '<button type="button" class="ysub'+(ytPdfTopic===t.id?' on':'')+'" data-act="yt-ptopic" data-tid="'+esc(t.id)+'">'+esc(t.name)+'</button>';
-      }).join('')+'</div>'):'')
+    
     +'<p class="ytn-pdesc">AI PDF के प्रश्न टाइप करता है और देखता है कि टीचर कौन-सा प्रश्न कब हल करते हैं। आप ऐप में उनका अभ्यास करते हैं, और ▶ दबाने पर वीडियो उसी पल से चलती है। वीडियो नहीं है? लिंक खाली छोड़ दीजिए, सिर्फ प्रश्न बन जाएँगे।</p>'
+    +'<div class="ytn-flabel">प्रश्नों की भाषा</div>'
+    +'<div class="ytn-lang">'
+    +'<button type="button" class="ytn-langbtn'+(ytPdfLang==='hi'?' on':'')+'" data-act="yt-pdflang" data-lang="hi">हिंदी</button>'
+    +'<button type="button" class="ytn-langbtn'+(ytPdfLang==='en'?' on':'')+'" data-act="yt-pdflang" data-lang="en">English</button>'
+    +'</div>'
     +pdfBtn
     +'<p class="ytn-foot">सिर्फ पब्लिक वीडियो, 6 घंटे तक की। जिस वीडियो के नोट्स किसी ने पहले बना लिए हैं, वे तुरंत खुल जाते हैं।</p>'
     +'</div>';
@@ -13197,6 +13803,247 @@ function resultCard(o){
 /* ============================================================
    PAGE: IMPORT / DATA
 ============================================================ */
+var gymAngle='front', gymAngleCustom='', gymCache=null, gymMem=[], gymLightId='';
+function gymYmd(d){ return d.getFullYear()+'-'+(d.getMonth()+1<10?'0':'')+(d.getMonth()+1)+'-'+(d.getDate()<10?'0':'')+d.getDate(); }
+function gymFmtDate(d){
+  try{ return new Date(String(d)+'T00:00:00').toLocaleDateString('en-GB',{weekday:'short',day:'numeric',month:'short',year:'numeric'}); }
+  catch(e){ return String(d); }
+}
+function gymDbOpen(){
+  return new Promise(function(res,rej){
+    try{
+      if(!window.indexedDB){rej(new Error('no-idb'));return;}
+      var rq=indexedDB.open('ayush-prep:gym-arena:v1',1);
+      rq.onupgradeneeded=function(){ var db=rq.result; if(!db.objectStoreNames.contains('photos'))db.createObjectStore('photos',{keyPath:'id'}); };
+      rq.onsuccess=function(){res(rq.result);};
+      rq.onerror=function(){rej(rq.error||new Error('idb'));};
+    }catch(e){rej(e);}
+  });
+}
+function gymPut(rec){
+  if(!window.indexedDB){gymMem.push(rec);return Promise.resolve(true);}
+  return gymDbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var tx=db.transaction('photos','readwrite');
+      tx.objectStore('photos').put(rec);
+      tx.oncomplete=function(){res(true);};
+      tx.onerror=function(){rej(tx.error);};
+      tx.onabort=function(){rej(tx.error);};
+    });
+  }).catch(function(){ gymMem.push(rec); return true; });
+}
+function gymAll(){
+  if(!window.indexedDB){return Promise.resolve(gymMem.slice());}
+  return gymDbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var tx=db.transaction('photos','readonly');
+      var rq=tx.objectStore('photos').getAll();
+      rq.onsuccess=function(){res(rq.result||[]);};
+      rq.onerror=function(){rej(rq.error);};
+    });
+  }).catch(function(){ return gymMem.slice(); });
+}
+function gymDel(id){
+  if(!window.indexedDB){ gymMem=gymMem.filter(function(r){return r.id!==id;}); return Promise.resolve(true); }
+  return gymDbOpen().then(function(db){
+    return new Promise(function(res,rej){
+      var tx=db.transaction('photos','readwrite');
+      tx.objectStore('photos').delete(id);
+      tx.oncomplete=function(){res(true);};
+      tx.onerror=function(){rej(tx.error);};
+    });
+  }).catch(function(){ gymMem=gymMem.filter(function(r){return r.id!==id;}); return true; });
+}
+function gymScale(file,cb){
+  try{
+    var fr=new FileReader();
+    fr.onload=function(){
+      var raw=String(fr.result||'');
+      var im=new Image();
+      var fin=false;
+      var finish=function(u){ if(fin)return; fin=true; cb(u); };
+      im.onload=function(){
+        try{
+          var max=1024;
+          var sc=Math.min(1,max/Math.max(im.width||1,im.height||1));
+          var cv=document.createElement('canvas');
+          cv.width=Math.max(1,Math.round((im.width||1)*sc));
+          cv.height=Math.max(1,Math.round((im.height||1)*sc));
+          var cx=cv.getContext('2d');
+          if(!cx||!cv.toDataURL){finish(raw);return;}
+          cx.drawImage(im,0,0,cv.width,cv.height);
+          finish(cv.toDataURL('image/jpeg',0.85));
+        }catch(e){finish(raw);}
+      };
+      im.onerror=function(){finish(raw);};
+      im.src=raw;
+      setTimeout(function(){finish(raw);},4000);
+    };
+    fr.onerror=function(){cb('');};
+    fr.readAsDataURL(file);
+  }catch(e){cb('');}
+}
+function gymAngleLabel(){
+  var c=String(gymAngleCustom||'').trim();
+  if(c)return c;
+  return gymAngle==='side'?'साइड':(gymAngle==='back'?'पीछे':'साम्ने');
+}
+function gymFiles(files){
+  var fl=[]; for(var i=0;i<(files?files.length:0);i++)fl.push(files[i]);
+  if(!fl.length)return;
+  var ang=gymAngleLabel();
+  var date=gymYmd(new Date());
+  var pend=fl.map(function(f){
+    return new Promise(function(res){
+      gymScale(f,function(img){
+        if(!img){res(null);return;}
+        res({id:uid(),date:date,angle:ang,ts:Date.now(),img:img});
+      });
+    });
+  });
+  Promise.all(pend).then(function(recs){
+    recs=recs.filter(function(r){return !!r;});
+    if(!recs.length){toast('Photos save nahi hui',true);return;}
+    return Promise.all(recs.map(function(r){ return gymPut(r).then(function(){ return r; }); })).then(function(){ return recs; });
+  }).then(function(recs){
+    if(!recs)return;
+    gymCache=(gymCache||[]).concat(recs);
+    if(state.page==='gymarena')render();
+    toast(recs.length+' photo'+(recs.length>1?'s':'')+' save ✓ ('+ang+')');
+  }).catch(function(){ toast('Photos save nahi hui',true); });
+}
+function ytChatProvs(){
+  var out=[];
+  if(ytGKey)out.push('groq');
+  if(ytORKey)out.push('openrouter');
+  return out;
+}
+function viewAiChat(){
+  var provs=ytChatProvs();
+  if(!chatProv||provs.indexOf(chatProv)<0)chatProv=provs[0]||'';
+  var h='<div class="wrap">'+crumbs([{label:'होम',href:'#/'},{label:'AI Chat'}]);
+  h+='<div class="aichat-hero"><div class="sec-head"><div><p class="eyebrow">AI</p><h1 class="h-sec">AI Chat</h1>'
+    +'<p class="p-sec">Groq / OpenRouter — jo key set hai usse seedhi text baat. (Video notes aur PDF questions alag flow hain — wo Gemini use karte hain.)</p></div></div></div>';
+  if(!provs.length){
+    h+='<div class="panel" style="padding:32px;text-align:center"><div style="font-size:38px">💬</div><b>Abhi koi API key nahi hai</b>'
+      +'<p class="hint" style="margin:8px 0 14px">Groq (gsk_…) ya OpenRouter (sk-or-…) key set karo — phir yahan chat kar sako.</p>'
+      +'<button type="button" class="btn primary" data-act="chat-setkey">🔑 API Key set karein</button></div>';
+    return h+'</div>';
+  }
+  h+='<div class="chat-provs">';
+  provs.forEach(function(p){
+    var pl=p==='groq'?'Groq':'OpenRouter';
+    var st=p==='groq'?ytGState:ytORState;
+    h+='<button type="button" class="chip'+(chatProv===p?' on':'')+'" data-act="chat-prov" data-p="'+p+'">'+pl
+      +(st==='active'?'<span class="yk-dot" title="Active"></span>':'')+'</button>';
+  });
+  h+='</div>';
+  h+='<div class="chat-box">';
+  if(!chatMsgs.length)h+='<div class="chat-msg chat-ai">Namaste! 👋 Kuch bhi poochho — doubt clear karo, topic samjhao, kuch bhi.</div>';
+  chatMsgs.forEach(function(m){
+    h+='<div class="chat-msg '+(m.role==='user'?'chat-me':'chat-ai')+'">'+esc(m.content)+'</div>';
+  });
+  if(chatBusy)h+='<div class="chat-msg chat-ai chat-typing"><i></i><i></i><i></i></div>';
+  h+='</div>';
+  h+='<div class="chat-row"><input id="chatInp" class="inp" placeholder="Message likho… (Enter dabao)"'+(chatBusy?' disabled':'')+'>'
+    +'<button type="button" class="btn primary" data-act="chat-send"'+(chatBusy?' disabled':'')+'>Send</button></div>';
+  return h+'</div>';
+}
+function ytChatSend(){
+  if(chatBusy)return;
+  var inp=document.getElementById('chatInp');
+  var txt=inp?String(inp.value||'').trim():'';
+  if(!txt){ toast('Pehle kuch likho',true); return; }
+  var provs=ytChatProvs();
+  if(!provs.length){ toast('Pehle API key set karein',true); openYtKeyModal('groq'); return; }
+  if(!chatProv||provs.indexOf(chatProv)<0)chatProv=provs[0];
+  var key=chatProv==='groq'?ytGKey:ytORKey;
+  if(!key){ toast('Key nahi mili — dobara set karein',true); openYtKeyModal(chatProv); return; }
+  chatMsgs.push({role:'user',content:txt});
+  chatBusy=true;
+  if(inp)inp.value='';
+  render();
+  var url=chatProv==='groq'?'https://api.groq.com/openai/v1/chat/completions':'https://openrouter.ai/api/v1/chat/completions';
+  var hdrs={'Content-Type':'application/json','Authorization':'Bearer '+key};
+  var body={model:chatProv==='groq'?'llama-3.3-70b-versatile':'openai/gpt-4o-mini',messages:chatMsgs.map(function(m){return {role:m.role==='user'?'user':'assistant',content:m.content};}),temperature:0.6};
+  fetch(url,{method:'POST',headers:hdrs,body:JSON.stringify(body)})
+    .then(function(r){ return r.json().then(function(j){ return {ok:r.ok,status:r.status,j:j}; }); })
+    .then(function(x){
+      if(!x.ok)throw {code:x.status,msg:(x.j&&x.j.error&&x.j.error.message)||('HTTP '+x.status)};
+      var t=(x.j.choices&&x.j.choices[0]&&x.j.choices[0].message&&x.j.choices[0].message.content)||'';
+      if(!t)throw {code:0,msg:'Khaali jawab aaya'};
+      chatMsgs.push({role:'ai',content:t});
+      chatBusy=false;
+      render();
+    })
+    .catch(function(err){
+      chatBusy=false;
+      var last=chatMsgs[chatMsgs.length-1];
+      if(last&&last.role==='user'){
+        chatMsgs.pop();
+        var ii=document.getElementById('chatInp');
+        if(ii)ii.value=last.content;
+      }
+      render();
+      toast('Chat error: '+((err&&err.msg)||err),true);
+    });
+}
+function viewGymArena(){
+  if(gymCache===null){
+    gymCache=[];
+    gymAll().then(function(arr){ gymCache=arr||[]; if(state.page==='gymarena')render(); }).catch(function(){ if(state.page==='gymarena')render(); });
+  }
+  var list=(gymCache||[]).slice().sort(function(a,b){return (b.ts||0)-(a.ts||0);});
+  var dcnt={},dates=[];
+  list.forEach(function(r){ if(!dcnt[r.date]){dcnt[r.date]=0;dates.push(r.date);} dcnt[r.date]++; });
+  var streak=0,dc=new Date();
+  if(!dcnt[gymYmd(dc)])dc.setDate(dc.getDate()-1);
+  while(dcnt[gymYmd(dc)]){streak++;dc.setDate(dc.getDate()-1);}
+  var h='<div class="wrap">'+crumbs([{label:'होम',href:'#/'},{label:'Gym Arena'}]);
+  h+='<div class="sec-head"><div><p class="eyebrow">Fitness</p><h1 class="h-sec">Gym Arena</h1>'
+    +'<p class="p-sec">Har roz gym se aake apni photos daliye — alag-alag angles se. Progress dheere-dheere dikhegi. 💪</p></div></div>';
+  h+='<div class="gym-stats"><span>📸 '+list.length+' photos</span><span>🗓 '+dates.length+' days</span><span>🔥 '+streak+'-day streak</span></div>';
+  h+='<div class="panel gym-up">'
+    +'<input type="file" id="gymFile" accept="image/*" multiple hidden>'
+    +'<div class="ytn-flabel">Angle chunein</div>'
+    +'<div class="gym-angles">'
+    +'<button type="button" class="chip'+(gymAngle==='front'&&!gymAngleCustom.trim()?' on':'')+'" data-act="gym-angle" data-a="front">साम्ने</button>'
+    +'<button type="button" class="chip'+(gymAngle==='side'&&!gymAngleCustom.trim()?' on':'')+'" data-act="gym-angle" data-a="side">साइड</button>'
+    +'<button type="button" class="chip'+(gymAngle==='back'&&!gymAngleCustom.trim()?' on':'')+'" data-act="gym-angle" data-a="back">पीछे</button>'
+    +'</div>'
+    +'<div class="ytn-flabel" style="margin-top:10px">Ya apna angle naam likhein</div>'
+    +'<input id="gymAngleInp" class="inp" placeholder="jaise: flex, morning pose…" value="'+esc(gymAngleCustom)+'">'
+    +'<div style="margin-top:12px"><button type="button" class="btn primary" data-act="gym-pick">📷 Photos choose karein</button></div>'
+    +'<p class="hint" style="margin-top:8px">Ek saath kai photos chun sakte hain — har angle ki alag.</p>'
+    +'</div>';
+  if(!list.length){
+    h+='<div class="panel" style="padding:30px;text-align:center"><div style="font-size:36px">🏋️</div><b>अभी कोई photo नहीं</b><p class="hint">Aaj gym se aake apni pehli photo add karein 💪</p></div>';
+  }else{
+    dates.forEach(function(d){
+      h+='<div class="gym-datel">'+esc(gymFmtDate(d))+' <span class="cnt">'+dcnt[d]+'</span></div>';
+      h+='<div class="gym-grid">';
+      list.forEach(function(r){
+        if(r.date!==d)return;
+        h+='<button type="button" class="gym-ph" data-act="gym-open" data-id="'+esc(r.id)+'"><img alt="Gym photo" src="'+esc(r.img)+'"><span class="gym-tag">'+esc(r.angle||'')+'</span></button>';
+      });
+      h+='</div>';
+    });
+  }
+  if(gymLightId){
+    var gr=null;
+    for(var gii=0;gii<list.length;gii++)if(list[gii].id===gymLightId){gr=list[gii];break;}
+    if(gr){
+      h+='<div class="gym-lb" data-act="gym-close"><div class="gym-lbcard" data-act="gym-noop">'
+        +'<img alt="Gym photo" src="'+esc(gr.img)+'">'
+        +'<div class="gym-lbbar"><span>'+esc(gr.angle||'')+' · '+esc(gymFmtDate(gr.date))+'</span>'
+        +'<span class="gym-lbbtns">'
+        +'<button type="button" class="ytn-rbtn" data-act="gym-del" data-id="'+esc(gr.id)+'">🗑 Delete</button>'
+        +'<button type="button" class="ytn-rbtn" data-act="gym-close">✕</button>'
+        +'</span></div></div></div>';
+    }
+  }
+  return h+'</div>';
+}
 function viewImport(){
   var h='<div class="wrap narrow">'+crumbs([{label:'होम',href:'#/'},{label:'Backup & Import'}]);
   h+='<div class="sec-head"><div><p class="eyebrow">Data</p><h1 class="h-sec">Backup &amp; Import</h1>'
@@ -15610,6 +16457,7 @@ document.addEventListener('click',function(e){
     case 'yt-filter': ytFilter=el.dataset.sid||'all'; render(); break;
     case 'yt-tab': ytcap(); ytTab=el.dataset.tab==='pdf'?'pdf':(el.dataset.tab==='mine'?'mine':'notes'); render(); break;
     case 'yt-lang': ytcap(); ytLang=el.dataset.lang==='en'?'en':'hi'; render(); break;
+    case 'yt-pdflang': ytcap(); ytPdfLang=el.dataset.lang==='en'?'en':'hi'; render(); break;
     case 'yt-len': ytcap(); ytLen=el.dataset.len||'detailed'; render(); break;
     case 'yt-copy': { var ycT=document.getElementById(el.dataset.for);
       if(ycT&&ycT.value){ if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(ycT.value);}catch(e){}} toast('Link कॉपी हो गया 📋'); }
@@ -15619,7 +16467,8 @@ document.addEventListener('click',function(e){
       ytcap();
       if(!ytKey||ytKeyState!=='active'){ toast('Pehle Set API Key karein',true); openYtKeyModal(); break; }
       var ygUrl=String(ytGenUrlVal||'').trim();
-      if(!/^https?:\/\/([^\./]+\.)?(youtube\.com|youtu\.be)\//i.test(ygUrl)){ toast('Sahi Youtube link daalein',true); break; }
+      if(!ytVidId(ygUrl)){ toast('Sahi Youtube VIDEO link daalein (watch?v= ya youtu.be)',true); break; }
+      ygUrl=ytCanonUrl(ygUrl);
       if(!DB.subjects.length){ toast('Pehle subject add karein',true); break; }
       var ygS=ytSubjSel;
       if(!ygS||!getSubject(ygS))ygS=DB.subjects[0].id;
@@ -15634,7 +16483,7 @@ document.addEventListener('click',function(e){
       if(!ytKey||ytKeyState!=='active'){ toast('Pehle Set API Key karein',true); openYtKeyModal(); break; }
       if(!ytPdfB64||!ytPdfName){ toast('Pehle PDF chunein',true); break; }
       var ypUrl=String(ytPdfUrlVal||'').trim();
-      if(ypUrl&&!/^https?:\/\/([^\./]+\.)?(youtube\.com|youtu\.be)\//i.test(ypUrl)){ toast('Sahi Youtube link daalein (ya khaali chhodein)',true); break; }
+      if(ypUrl&&!ytVidId(ypUrl)){ toast('Sahi Youtube VIDEO link daalein (ya khaali chhodein)',true); break; }
       if(!ytPdfSubj||!getSubject(ytPdfSubj)){ toast('Subject chunein',true); break; }
       var ypS=getSubject(ytPdfSubj),ypOk=false,ypI;
       for(ypI=0;ypI<((ypS&&ypS.topics)||[]).length;ypI++)if(ypS.topics[ypI].id===ytPdfTopic){ypOk=true;break;}
@@ -15652,16 +16501,187 @@ document.addEventListener('click',function(e){
     case 'yt-paper': ytcap(); ytPaper=el.dataset.v; render(); break;
     case 'yt-size': ytcap(); ytSize=el.dataset.v==='less'?'less':'big'; render(); break;
     case 'yt-setkey': openYtKeyModal(); break;
+    case 'chat-setkey': openYtKeyModal('groq'); break;
+    case 'yt-library': window.location.hash='#/library'; break;
+    case 'lib-open': libView=el.dataset.v==='qs'?'qs':'notes'; libSubj=''; render(); break;
+    case 'lib-subj': libSubj=el.dataset.sid||''; render(); break;
+    case 'lib-subjback': libSubj=''; render(); break;
+    case 'lib-back': libView='home'; libSubj=''; render(); break;
+    case 'lib-gonotes': ytTab='mine'; window.location.hash='#/yt-notes'; break;
+    case 'lib-gopdf': ytTab='pdf'; window.location.hash='#/yt-notes'; break;
+    case 'lib-practice': {
+      var yql=null,yla=ytQLibList();
+      for(var yqI=0;yqI<yla.length;yqI++)if(yla[yqI].id===el.dataset.id){yql=yla[yqI];break;}
+      if(!yql){toast('Set nahi mila',true);break;}
+      var yqt=getTopic(yql.subject,yql.topic);
+      if(!yqt){toast('Topic nahi mila',true);break;}
+      var ymap={};(yql.qids||[]).forEach(function(x){ymap[String(x)]=1;});
+      var yqpool=(Array.isArray(yql.questions)&&yql.questions.length)?yql.questions.slice():((yqt.questions||[]).filter(function(qq){return ymap[String(qq.id)];}));
+      if(!yqpool.length){toast('Is set ke prashn nahi mile',true);break;}
+      startPractice(yql.subject,yql.topic,yqpool);
+      break;
+    }
     case 'yt-gsubj': ytcap(); ytSubjSel=el.dataset.sid||''; render(); break;
     case 'yt-psubj': ytcap(); ytPdfSubj=el.dataset.sid||''; ytPdfTopic=''; render(); break;
     case 'yt-ptopic': ytcap(); ytPdfTopic=el.dataset.tid||''; render(); break;
     case 'yt-gencopy': if(ytGenText){ if(navigator.clipboard&&navigator.clipboard.writeText){try{navigator.clipboard.writeText(ytGenText);}catch(e){}} toast('Notes कॉपी हो गए 📋'); } break;
     case 'yt-genclose': ytGen='idle'; ytGenText=''; ytGenTitle=''; render(); break;
-    case 'yt-practice': if(!ytPracSid||!ytPracTid){toast('Pehle prashn banayein',true);break;} startPractice(ytPracSid,ytPracTid); break;
+    case 'yt-save': { if(ytSaved){break;}
+      var ysn2=ytSavePaperNote();
+      if(!ysn2){toast('Pehle prashn banayein',true);break;}
+      ytSaved=true;
+      try{var ypr2=JSON.parse(localStorage.getItem('yt:pdfres')||'{}');ypr2.sn=ysn2;localStorage.setItem('yt:pdfres',JSON.stringify(ypr2));}catch(e){}
+      render(); toast('💾 Prashn Notes & Questions me save ho gaye ✅'); break; }
+    case 'pdfv-dark': {
+      var pvel=document.querySelector('#pdfvRoot .pdfv'); if(!pvel)break;
+      var pvdark=!pvel.classList.contains('dark');
+      pvel.classList.toggle('dark',pvdark);
+      try{localStorage.setItem('yt:pdfdark',pvdark?'1':'0');}catch(e){}
+      var pvdb=pvel.querySelector('[data-act="pdfv-dark"]');
+      if(pvdb)pvdb.textContent=pvdark?'☀️ Light mode':'🌙 Dark mode';
+      break;
+    }
+    case 'pdfv-eye': {
+      if(window.EyeComfort&&window.EyeComfort.toggle)window.EyeComfort.toggle();
+      var pvEye=document.querySelector('#pdfvRoot .pdfv [data-act="pdfv-eye"]');
+      if(pvEye){
+        var pvEyeOn=document.documentElement.classList.contains('eye-comfort');
+        pvEye.classList.toggle('on',pvEyeOn);
+        pvEye.textContent=pvEyeOn?'👁 Eye Comfort ✓':'👁 Eye Comfort';
+      }
+      break;
+    }
+    case 'pdfv-dl': {
+      if(!ytPdfVState.imgs.length){toast('PDF khali hai',true);break;}
+      try{
+        var pvb=ytBuildPdf(ytPdfVState.imgs);
+        var pva=document.createElement('a');
+        pva.href=URL.createObjectURL(pvb);
+        pva.download=String(ytPdfVState.name||'questions').replace(/[^\w\u0900-\u097F]+/g,'_').slice(0,40)+'.pdf';
+        document.body.appendChild(pva);
+        pva.click();
+        var pvhref=pva.href;
+        pva.remove();
+        setTimeout(function(){try{URL.revokeObjectURL(pvhref);}catch(e){}},8000);
+        toast('⬇️ PDF download shuru — file Downloads me jayegi');
+      }catch(pver){ toast('Download nahi hua: '+((pver&&pver.message)||pver),true); }
+      break;
+    }
+    case 'pdfv-close': { var pvroot=document.getElementById('pdfvRoot'); if(pvroot)pvroot.innerHTML=''; break; }
+    case 'yt-pdfopen': {
+      var ypid=el.dataset.id||'';
+      var ydl=null,yc=ytQLibList();
+      if(ypid){ for(var yi=yc.length-1;yi>=0;yi--){ if(yc[yi].id===ypid){ydl=yc[yi];break;} } }
+      if(!ydl){ for(var yi2=yc.length-1;yi2>=0;yi2--){ if(ytLastLibId&&yc[yi2].id===ytLastLibId){ydl=yc[yi2];break;} } }
+      if(!ydl&&yc.length)ydl=yc[yc.length-1];
+      if(!ydl){toast('Pehle PDF se prashn banayein',true);break;}
+      var yds=getSubject(ydl.subject),ydt=null;
+      if(yds)for(var yj=0;yj<(yds.topics||[]).length;yj++)if(yds.topics[yj].id===ydl.topic){ydt=yds.topics[yj];break;}
+      if(!ydt){toast('Topic nahi mila',true);break;}
+      var yqm={};(ydl.qids||[]).forEach(function(x){yqm[String(x)]=1;});
+      var yqs=(Array.isArray(ydl.questions)&&ydl.questions.length)?ydl.questions.slice():((ydt.questions||[]).filter(function(qq){return yqm[String(qq.id)];}));
+      if(!yqs.length){toast('Is set ke prashn nahi mile',true);break;}
+      ytDlPaper(ydl,yds,ydt,yqs,'open');
+      break;
+    }
+    case 'qs-demo': {
+      try{
+        var dlibs=ytQLibList(),dexist=null;
+        for(var di=0;di<dlibs.length;di++){ if(dlibs[di].demo){dexist=dlibs[di];break;} }
+        if(dexist){ libView='qs';libSubj=dexist.subject;render(); toast('🧪 Demo set pehle se library me hai'); break; }
+        var dsubs=DB.subjects||[];
+        if(!dsubs.length){toast('Pehle subject add karein',true);break;}
+        var dsub=null;
+        for(var dj=dsubs.length-1;dj>=0;dj--){ if(dsubs[dj].topics&&dsubs[dj].topics.length){dsub=dsubs[dj];break;} }
+        if(!dsub){toast('Kisi subject me topic nahi hai',true);break;}
+        var dtp=dsub.topics[0];
+        var dqs=[
+          {question:'भारत की राजधानी कौन सी है?',options:['नई दिल्ली','मुंबई','कोलकाता','चेन्नई'],correct:0,explanation:'भारत की राजधानी नई दिल्ली है।',hint:''},
+          {question:'2 + 2 × 2 का परिणाम क्या है?',options:['6','8','4','10'],correct:0,explanation:'पहले गुणा, फिर जोड़: 2×2=4, 4+2=6।',hint:''},
+          {question:'"हैप्पी" का विलोम शब्द क्या है?',options:['दुखी','गुस्सैल','खुश','उदासीन'],correct:0,explanation:'Happy का विलोम Sad (दुखी) है।',hint:''},
+          {question:'एक वर्ष में कितने महीने होते हैं?',options:['12','10','11','13'],correct:0,explanation:'एक वर्ष में 12 महीने होते हैं।',hint:''}
+        ];
+        var drec={id:uid(),pdf:'Demo Set.pdf',url:'',subject:dsub.id,topic:dtp.id,questions:[],qids:[],createdAt:Date.now(),demo:1};
+        dqs.forEach(function(q){
+          var item={id:uid(),question:q.question,options:q.options,correct:q.correct,explanation:q.explanation,hint:q.hint,difficulty:'medium',createdAt:Date.now()};
+          drec.questions.push(item);drec.qids.push(item.id);
+        });
+        ytQLibList().push(drec);
+        save();
+        libView='qs';libSubj=dsub.id;render();
+        toast('🧪 Demo PDF library me jud gaya — 📖 खोलें dabayein!');
+      }catch(derr){ toast('Demo nahi juda: '+((derr&&derr.message)||derr),true); }
+      break;
+    }
+    case 'ytpdf-dl': {
+      var ydl=null,yc=ytQLibList();
+      for(var yi=yc.length-1;yi>=0;yi--){ if(ytLastLibId&&yc[yi].id===ytLastLibId){ydl=yc[yi];break;} }
+      if(!ydl&&yc.length)ydl=yc[yc.length-1];
+      if(!ydl){toast('Pehle PDF se prashn banayein',true);break;}
+      var yds=getSubject(ydl.subject),ydt=null;
+      if(yds)for(var yj=0;yj<(yds.topics||[]).length;yj++)if(yds.topics[yj].id===ydl.topic){ydt=yds.topics[yj];break;}
+      if(!ydt){toast('Topic nahi mila',true);break;}
+      var yqm={};(ydl.qids||[]).forEach(function(x){yqm[String(x)]=1;});
+      var yqs=(Array.isArray(ydl.questions)&&ydl.questions.length)?ydl.questions.slice():((ydt.questions||[]).filter(function(qq){return yqm[String(qq.id)];}));
+      if(!yqs.length){toast('Is set ke prashn nahi mile',true);break;}
+      ytDlPaper(ydl,yds,ydt,yqs);
+      break;
+    }
+    case 'yt-practice': {
+      if(!ytPracSid||!ytPracTid){toast('Pehle prashn banayein',true);break;}
+      var ytpPool=(Array.isArray(ytPdfResult)&&ytPdfResult.length)?ytPdfResult:null;
+      if(ytpPool&&el.dataset&&el.dataset.ytp!==undefined&&el.dataset.ytp!==''){var ytpOff=(parseInt(el.dataset.ytp,10)||0)*25;ytpPool=ytpPool.slice(ytpOff,ytpOff+25);}
+      startPractice(ytPracSid,ytPracTid,ytpPool);
+      break;
+    }
     case 'yt-play': { var ypu=el.dataset.u||'',ypv=ytVidId(ypu);
       if(!ypv){ toast('Ye link nahi chal sakta',true); break; }
       ytPlayVid=ypv; ytPlayTs=ytTsSec(ypu); render(); break; }
     case 'yt-playclose': ytPlayVid=''; ytPlayTs=0; render(); break;
+    case 'yt-readnote': {
+      var yrnId=el.dataset.id||'';
+      var yrnOk=false,yrnA=ytList();
+      for(var yri2=0;yrnA&&yri2<yrnA.length;yri2++){ if(yrnA[yri2].id===yrnId){yrnOk=true;break;} }
+      if(!yrnId||!yrnOk){toast('Note nahi mila',true);break;}
+      ytReadId=yrnId;
+      ytTab='notes';
+      if(getRouteHash()!=='#/yt-notes'){ goto('#/yt-notes'); } else { render(); }
+      break;
+    }
+    case 'yt-readclose': ytReadId=''; render(); break;
+    case 'yt-notepdf': { ytcap(); var ynPid=el.dataset.id||ytReadId||''; var ynL=ytList(),ynNote=null; for(var ynI=ynL.length-1;ynI>=0;ynI--){ if(ynL[ynI].id===ynPid){ynNote=ynL[ynI];break;} } if(!ynNote){ toast('Note nahi mila',true); break; } ytNotePdfOpen(ynNote); break; }
+    case 'gym-angle': gymAngle=el.dataset.a||'front'; if(el.dataset.a)gymAngleCustom=''; render(); break;
+    case 'gym-pick': { var gInp=document.getElementById('gymFile'); if(gInp)gInp.click(); break; }
+    case 'gym-open': gymLightId=el.dataset.id||''; render(); break;
+    case 'gym-close': gymLightId=''; render(); break;
+    case 'gym-noop': break;
+    case 'gym-del': {
+      var gid=el.dataset.id||''; if(!gid)break;
+      var gdelI=-1; for(var gk=0;gk<(gymCache||[]).length;gk++)if(gymCache[gk].id===gid){gdelI=gk;break;}
+      if(gdelI>=0)gymCache.splice(gdelI,1);
+      gymDel(gid).then(function(){ toast('Photo delete ✓'); }).catch(function(){ toast('Delete nahi hua',true); });
+      gymLightId=''; render(); break;
+    }
+    case 'yk-prov': {
+      var yp2=el.dataset.p||'gemini';
+      ykSelProv=yp2;
+      var yi2=document.getElementById('nameInp');
+      if(yi2){ yi2.value=ykProvKey(yp2); yi2.placeholder=ykProvPh(yp2); }
+      var yl2=document.querySelector('#modalRoot .field label');
+      if(yl2)yl2.textContent=ykProvLabel(yp2);
+      var ycs2=document.querySelectorAll('[data-act="yk-prov"]');
+      for(var yc2=0;yc2<ycs2.length;yc2++)ycs2[yc2].classList.toggle('on',ycs2[yc2].getAttribute('data-p')===yp2);
+      var yh2=document.getElementById('ykHelp');
+      if(yh2)yh2.innerHTML=ykHelpHtml(yp2);
+      break;
+    }
+    case 'chat-prov': {
+      chatProv=el.dataset.p||chatProv;
+      var ccs2=document.querySelectorAll('[data-act="chat-prov"]');
+      for(var cc2=0;cc2<ccs2.length;cc2++)ccs2[cc2].classList.toggle('on',ccs2[cc2].getAttribute('data-p')===chatProv);
+      break;
+    }
+    case 'chat-send': ytChatSend(); break;
     case 'yt-playnoop': break;
     case 'res-filter': resFilter=el.dataset.sid||'all'; render(); break;
     case 'res-add': openResModal(null); break;
@@ -18047,6 +19067,37 @@ async function restoreQuestionMedia(pack,targets){
   return info;
 }
 
+/* Library-only PDFs: purane sets ke questions topic bank se hatao (harvest -> record) */
+(function(){
+  try{
+    var sets=(DB.ytQLibs||[]);
+    var changed=false;
+    for(var mi=0;mi<sets.length;mi++){
+      var st=sets[mi];
+      if(!st||!st.qids||!st.qids.length)continue;
+      var yqt=null;
+      try{ yqt=getTopic(st.subject,st.topic); }catch(e){}
+      if(!yqt||!Array.isArray(yqt.questions))continue;
+      var qm={};
+      for(var qi=0;qi<st.qids.length;qi++)qm[String(st.qids[qi])]=1;
+      if(!st.questions||!st.questions.length){
+        var har=[];
+        for(var qj=0;qj<yqt.questions.length;qj++){ if(qm[String(yqt.questions[qj].id)])har.push(yqt.questions[qj]); }
+        if(har.length){ st.questions=har; changed=true; }
+      }
+      var keep=[],removed=0;
+      for(var qk=0;qk<yqt.questions.length;qk++){
+        if(qm[String(yqt.questions[qk].id)])removed++; else keep.push(yqt.questions[qk]);
+      }
+      if(removed){ yqt.questions=keep; changed=true; }
+    }
+    if(changed)save();
+  }catch(e){}
+})();
+/* YT link preview listeners */
+document.addEventListener('input',function(e){ var t=e.target; if(t&&t.id==='gymAngleInp'){gymAngleCustom=String(t.value||'');return;} if(t&&t.id==='ytGenUrl'){ try{ytPvOnInput(t.value);}catch(err){} } });
+document.addEventListener('error',function(e){ var t=e.target; if(t&&t.id==='ytLinkPvImg'){ t.style.display='none'; } },true);
+document.addEventListener('keydown',function(e){ if(e&&e.key==='Enter'){ var t=e.target; if(t&&t.id==='chatInp'){ e.preventDefault(); ytChatSend(); } } });
 /* init */
 try{if(!location.hash)location.hash='#/';}catch(e){}
 var recoveredCgl=(currentRouteHash==='#/quiz')?loadCglSnapshot():null;
