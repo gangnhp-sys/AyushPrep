@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="hi" data-theme="candy">
-<head><script>try{var __dn=localStorage.getItem("studybook:dayNight"),__dt="candy",__tc="#f477aa";if(__dn==="komi"){__dt="komi";__tc="#efe6d2";}else if(__dn==="cream"){__dt="cream";__tc="#f4efe3";}else if(__dn==="night"||__dn==="dark"){__dt="dark";__tc="#101114";}document.documentElement.setAttribute("data-theme",__dt);var __m=document.querySelector('meta[name="theme-color"]');if(__m)__m.setAttribute("content",__tc);}catch(e){}</script>
+<head><script>try{var __dn=localStorage.getItem("studybook:dayNight"),__dt="candy",__tc="#f477aa";if(__dn==="komi"){__dt="komi";__tc="#efe6d2";}else if(__dn==="cream"){__dt="cream";__tc="#f4efe3";}else if(__dn==="night"||__dn==="dark"){__dt="dark";__tc="#101114";}else if(__dn==="navy"){__dt="navy";__tc="#2a5db9";}document.documentElement.setAttribute("data-theme",__dt);var __m=document.querySelector('meta[name="theme-color"]');if(__m)__m.setAttribute("content",__tc);}catch(e){}</script>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://www.youtube.com" crossorigin>
@@ -5016,6 +5016,13 @@ html[data-theme="komi"] .subj-qtotal{background:var(--ink);color:var(--yellow);b
 .ed-blur.revealed .ed-blur-hint{opacity:0;pointer-events:none}
 .ed-blur-hint{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);background:rgba(0,0,0,.7);color:#fff;padding:4px 12px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap;pointer-events:none;transition:opacity .3s;z-index:10}
 
+/* ---- Full Hindi mode ---- */
+.ed-full-hindi{padding:8px 2px 24px}
+.ed-hindi-headline{font-size:1.62em;font-weight:900;color:var(--ink);line-height:1.38;margin:0 0 14px;letter-spacing:.01em}
+.ed-hindi-eyebrow{display:inline-flex;align-items:center;gap:6px;font-size:.72em;font-weight:800;text-transform:uppercase;letter-spacing:.14em;color:var(--brand);border:2px solid var(--ink);background:var(--brand-soft);border-radius:0;padding:2px 10px;margin:0 0 10px}
+.ed-hindi-p{font-size:1.14em;line-height:1.95;color:var(--ink);margin:0 0 18px;white-space:pre-wrap;overflow-wrap:anywhere;font-weight:500}
+.ed-hindi-p:last-child{margin-bottom:0}
+
 .ed-word{cursor:pointer;border-radius:2px;padding:0 1px;transition:background .15s}
 .ed-word:hover{background:color-mix(in srgb,var(--yellow) 40%,transparent)}
 
@@ -5154,6 +5161,28 @@ html[data-theme="komi"] .subj-qtotal{background:var(--ink);color:var(--yellow);b
 
 /* Editorial list */
 .ed-list{display:flex;flex-direction:column;gap:10px}
+.ed-backup-row{
+  display:flex;gap:8px;align-items:center;flex-wrap:wrap;
+  padding:10px;border:2.5px solid var(--ink);border-radius:0;
+  background:var(--panel-2);box-shadow:var(--sh-1);
+}
+.ed-backup-row .btn.ghost{border-width:2px;box-shadow:none}
+.ed-lib-tools{
+  display:flex;gap:10px;align-items:center;flex-wrap:wrap;
+  padding:10px;border:2.5px solid var(--ink);border-radius:0;
+  background:var(--panel);box-shadow:var(--sh-1);
+}
+.ed-search{flex:1;min-width:180px;font-size:13px;padding:8px 10px;border-radius:0;box-shadow:none}
+.ed-lib-pills{display:flex;gap:4px;flex-wrap:wrap}
+.ed-lib-pill{
+  padding:6px 12px;border:2px solid var(--ink);border-radius:0;
+  background:var(--panel-2);color:var(--ink);font-size:12px;font-weight:800;cursor:pointer;
+}
+.ed-lib-pill.on{background:var(--brand);color:#fff;transform:none;box-shadow:none}
+.ed-loading{
+  text-align:center;padding:20px;color:var(--ink-3);font-size:13px;font-weight:700;
+}
+.ed-lib-cards{display:flex;flex-direction:column;gap:10px}
 .ed-list-item{
   border:2.5px solid var(--ink);border-radius:0;
   background:var(--panel);padding:14px 16px;
@@ -5163,8 +5192,119 @@ html[data-theme="komi"] .subj-qtotal{background:var(--ink);color:var(--yellow);b
 .ed-list-item:hover{box-shadow:var(--sh-2)}
 .ed-list-copy{flex:1;min-width:0}
 .ed-list-title{font-size:15px;font-weight:800;color:var(--ink);margin-bottom:4px}
-.ed-list-meta{font-size:11px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap}
-.ed-list-actions{display:flex;gap:4px;flex-shrink:0}
+.ed-list-meta{font-size:11px;color:var(--ink-3);display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:4px}
+.ed-list-actions{display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end}
+
+/* Mobile: stack saved-editorial cards vertically — Row 1 badges, Row 2 headline, Row 3 actions */
+@media (max-width: 640px){
+  .ed-list-item{
+    flex-direction:column;
+    align-items:stretch;
+    justify-content:flex-start;
+    gap:10px;
+    padding:14px 16px;
+  }
+  .ed-list-copy{
+    display:flex;
+    flex-direction:column;
+    gap:8px;
+    flex:1 1 auto;
+    min-width:0;
+  }
+  .ed-list-meta{
+    gap:6px;
+    margin-bottom:0;
+    align-items:flex-start;
+  }
+  .ed-list-title{
+    margin-bottom:0;
+    font-size:16px;
+    line-height:1.4;
+  }
+  .ed-list-actions{
+    flex-wrap:nowrap;
+    gap:8px;
+    justify-content:stretch;
+    flex-shrink:0;
+    border-top:2px solid var(--line);
+    padding-top:10px;
+  }
+  .ed-list-actions > *{flex:1 1 0;min-width:0}
+  .ed-toggle-all{
+    margin-left:0;
+    flex:1 1 100%;
+    justify-content:center;
+    white-space:normal;
+  }
+}
+.ed-badge{
+  display:inline-block;padding:2px 8px;border-radius:0;
+  border:1.5px solid var(--ink);font-size:10px;font-weight:800;
+  background:var(--panel-2);color:var(--ink);
+}
+.ed-badge-date{background:var(--yellow);color:var(--ink)}
+.ed-badge-done{background:var(--ok);color:#fff}
+.ed-badge-star{background:var(--brand);color:#fff}
+.ed-lib-header{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;
+  padding:10px 12px;border:2.5px solid var(--ink);border-radius:0;
+  background:var(--panel);box-shadow:var(--sh-1);
+}
+.ed-lib-header-title{font-size:13px;font-weight:800;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.ed-lib-header-count{display:inline-block;padding:2px 9px;background:var(--brand);color:#fff;font-size:11px;font-weight:800;border:2px solid var(--ink)}
+.ed-clear-all{
+  padding:7px 12px;border:2px solid var(--ink);border-radius:0;
+  background:var(--panel-2);color:var(--ink);
+  font-size:11.5px;font-weight:800;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.ed-clear-all:hover{background:var(--bad);color:#fff;transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.ed-clear-all:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.ed-toggle-all{
+  margin-left:auto;flex-shrink:0;
+  padding:6px 12px;border:2px solid var(--ink);border-radius:0;
+  background:var(--panel-2);color:var(--ink);
+  font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+  display:inline-flex;align-items:center;gap:6px;
+  white-space:nowrap;
+}
+.ed-toggle-all:hover{background:var(--panel);transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.ed-toggle-all:active{transform:translate(2px,2px);box-shadow:0 0 0 var(--ink)}
+.ed-toggle-all[aria-pressed="true"]{background:var(--brand);color:#fff}
+.ed-toggle-all[aria-pressed="true"]:hover{background:var(--brand)}
+.ed-saved-list-body.collapsed{display:none}
+.ed-delete-q{font-size:15.5px;font-weight:850;color:var(--ink);line-height:1.45;margin:0}
+.ed-delete-headline{
+  display:flex;gap:10px;align-items:flex-start;
+  padding:13px 14px;border:2.5px solid var(--ink);border-radius:0;
+  background:var(--panel-2);box-shadow:3px 3px 0 var(--ink);
+  font-size:13.5px;font-weight:750;color:var(--ink);line-height:1.55;min-width:0;overflow-wrap:anywhere;
+}
+.ed-delete-headline span:nth-child(2){min-width:0}
+.btn.delete-rose{
+  background:var(--bad);color:#fff;border:2.5px solid var(--ink);
+  box-shadow:3px 3px 0 var(--ink);
+  font-weight:850;padding:10px 20px;font-size:13.5px;letter-spacing:0;border-radius:0;
+}
+.btn.delete-rose:hover{background:color-mix(in srgb,var(--bad) 84%,#000);transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.btn.delete-rose:active{transform:translate(3px,3px);box-shadow:0 0 0 var(--ink)}
+.ed-quick-del{background:var(--bad-soft);color:var(--bad);border-color:var(--bad-line)}
+.ed-quick-del:hover{background:var(--bad);color:#fff}
+.ed-delete-note{
+  margin-top:12px;padding:10px 14px;border:2px dashed var(--bad-line);border-radius:0;
+  background:var(--bad-soft);color:var(--bad);font-size:12.5px;font-weight:650;line-height:1.55;
+}
+.ed-quick-btn{
+  display:inline-flex;align-items:center;gap:5px;
+  padding:5px 10px;border:2px solid var(--ink);border-radius:0;
+  background:var(--panel-2);color:var(--ink);
+  font-size:12px;font-weight:800;cursor:pointer;
+  box-shadow:2px 2px 0 var(--ink);
+}
+.ed-quick-btn:hover{transform:translate(1px,1px);box-shadow:1px 1px 0 var(--ink)}
+.ed-quick-btn.on{background:var(--yellow);color:var(--ink)}
+.ed-quick-btn.done{background:var(--ok);color:#fff}
 </style>
 </head>
 <body>
@@ -6355,7 +6495,8 @@ var THEMES=[
   {id:'candy',label:'Pop-Up Candy',icon:'spark',meta:'#f477aa'},
   {id:'cream',label:'Soft Cream',icon:'book',meta:'#f4efe3'},
   {id:'dark',label:'Midnight Ink',icon:'moon',meta:'#101114'},
-  {id:'komi',label:'Komi Print',icon:'newspaper',meta:'#efe6d2'}
+  {id:'komi',label:'Komi Print',icon:'newspaper',meta:'#efe6d2'},
+  {id:'navy',label:'Royal Navy',icon:'trophy',meta:'#2a5db9'}
 ];
 function themeIdx(t){for(var i=0;i<THEMES.length;i++){if(THEMES[i].id===t)return i;}return 0;}
 function themePair(){
@@ -6380,6 +6521,7 @@ function applyTheme(t,animate){
     btn.setAttribute('aria-label','Theme बदलें — अभी '+cur.label);
   }
   try{localStorage.setItem(THEME_KEY,cur.id);}catch(e){}
+  try{localStorage.setItem('studybook:dayNight',cur.id);}catch(e){}
 }
 /* ---------- left drawer ---------- */
 var drawerEl=document.getElementById('drawer');
@@ -6619,21 +6761,21 @@ function animateScoreRing(root){
 function applyDayNight(mode,animate){
   var root=document.documentElement;
   mode=mode===true?'night':mode===false?'day':(mode||'day');
-  if(['day','cream','night','komi'].indexOf(mode)<0)mode='day';
+  if(['day','cream','night','komi','navy'].indexOf(mode)<0)mode='day';
   if(animate&&!prefersReducedMotion()){
     root.classList.add('theme-fading');clearTimeout(themeFadeTimer);
     themeFadeTimer=setTimeout(function(){root.classList.remove('theme-fading');},380);
   }
-  root.setAttribute('data-theme',mode==='night'?'dark':mode==='cream'?'cream':mode==='komi'?'komi':'candy');
+  root.setAttribute('data-theme',mode==='night'?'dark':mode==='cream'?'cream':mode==='komi'?'komi':mode==='navy'?'navy':'candy');
   var meta=document.querySelector('meta[name="theme-color"]');
-  if(meta)meta.setAttribute('content',mode==='komi'?'#efe6d2':mode==='night'?'#101114':mode==='cream'?'#f4efe3':'#f477aa');
+  if(meta)meta.setAttribute('content',mode==='komi'?'#efe6d2':mode==='night'?'#101114':mode==='cream'?'#f4efe3':mode==='navy'?'#2a5db9':'#f477aa');
   var btn=document.getElementById('themeBtn');
-  if(btn){var next=mode==='day'?'cream':mode==='cream'?'night':'day',labels={day:'Day',cream:'Soft Cream',night:'Night'};btn.innerHTML=ICONS[next==='night'?'moon':next==='day'?'sun':'spark'];btn.title='Appearance: '+labels[mode]+' → '+labels[next];btn.setAttribute('aria-label','Mode बदलें — अभी '+labels[mode]+' Mode');}
-  try{localStorage.setItem('studybook:dayNight',mode);localStorage.setItem(THEME_KEY,'candy');}catch(e){}
+  if(btn){var next=mode==='day'?'cream':mode==='cream'?'night':mode==='night'?'komi':mode==='komi'?'navy':'day',labels={day:'Day',cream:'Soft Cream',night:'Night',komi:'Komi Print',navy:'Royal Navy'},icons={day:'sun',cream:'spark',night:'moon',komi:'newspaper',navy:'trophy'};btn.innerHTML=ICONS[icons[next]];btn.title='Appearance: '+labels[mode]+' → '+labels[next];btn.setAttribute('aria-label','Mode बदलें — अभी '+labels[mode]+' Mode');}
+  try{localStorage.setItem('studybook:dayNight',mode);localStorage.setItem(THEME_KEY,mode==='day'?'candy':mode==='night'?'dark':mode);}catch(e){}
 }
 (function initTheme(){
   var mode='day';
-  try{var saved=localStorage.getItem('studybook:dayNight');if(saved==='night'||saved==='cream'||saved==='day'||saved==='komi')mode=saved;else if(saved==='dark')mode='night';}catch(e){}
+  try{var saved=localStorage.getItem('studybook:dayNight');if(saved==='night'||saved==='cream'||saved==='day'||saved==='komi'||saved==='navy')mode=saved;else if(saved==='dark')mode='night';}catch(e){}
   applyDayNight(mode);
 })();
 /* पुराना saved '2' (Midnight Candy Dark) अब लाइट कैंडी '1' में माइग्रेट होता है — डार्क ऑप्शन हट गया है। */
@@ -6642,7 +6784,7 @@ function applyDayNight(mode,animate){
 })();
 function toggleTheme(){
   var current=document.documentElement.getAttribute('data-theme');
-  var next=current==='candy'?'cream':current==='cream'?'night':current==='dark'?'komi':'day';
+  var next=current==='candy'?'cream':current==='cream'?'night':current==='dark'?'komi':current==='komi'?'navy':'day';
   applyDayNight(next,true);
 }
 document.getElementById('themeBtn').addEventListener('click',toggleTheme);
@@ -7466,28 +7608,33 @@ function render(){
     case 'editorial':
       if(state.edId){
         var ed = window.__edCurrent || null;
-        if(!ed && window.edDbGet){
-          window.edDbGet(state.edId).then(function(found){
-            if(found){ window.__edCurrent = found; if(window.edTts) window.edTts.sentences = window.edTts.getAllSentences(found); if(window.render) window.render(); }
-          });
+        var isEnMode = (localStorage.getItem('studybook:ui-language') === 'en');
+        if(!ed || String(ed.id) !== String(state.edId) || !ed.headline){
+          // Stale or missing editorial — async-load so the reader never shows the wrong content
+          if(window.edDbGet){
+            window.edDbGet(state.edId).then(function(found){
+              if(found){
+                window.__edCurrent = found;
+                if(window.edTts) window.edTts.sentences = window.edTts.getAllSentences(found);
+                if(window.render) window.render();
+              } else {
+                // Show a clean not-found state rather than a stale reader
+                window.__edCurrent = null;
+                if(window.render) window.render();
+              }
+            }).catch(function(){
+              window.__edCurrent = null;
+              if(window.render) window.render();
+            });
+          }
+          html = '<div class="wrap"><div class="emptyState" style="text-align:center;padding:40px 20px"><div style="font-size:40px">📰</div><div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:8px">'+(isEnMode?'Loading editorial…':'एडिटोरियल लोड हो रहा है...')+'</div></div></div>';
+        } else {
+          html = window.viewEditorialReader ? window.viewEditorialReader(state.edId) : viewEditorial();
         }
-        html = window.viewEditorialReader ? window.viewEditorialReader(state.edId) : viewEditorial();
       } else {
         html = viewEditorial();
         setTimeout(function(){
-  if(window.edDbGetAll){
-    window.edDbGetAll().then(function(list){
-      list.sort(function(a,b){return (b.id||'').localeCompare(a.id||'');});
-      window.renderEdList(list);
-    }).catch(function(e){
-      // Show error message
-      var loadingMsg = document.getElementById('edLoadingMsg');
-      if(loadingMsg) {
-        loadingMsg.textContent = 'Error: ' + e.message;
-        loadingMsg.style.color = 'var(--bad)';
-      }
-    });
-  }
+  if(window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
 }, 50);
       }
       break;
@@ -7538,6 +7685,7 @@ function render(){
   paintNav();
   if(state.page==='import')bindQuestionImporter(view,null);
 }
+window.render = render;
 var lastNavTab;
 function paintNav(){
   var map={home:'home',subjects:'subjects',subject:'subjects',vocabwords:'subjects',vocabgroup:'subjects',vocabquiz:'subjects',vocabflashcards:'subjects',blackbookquiz:'subjects',topic:'subjects',sub:'subjects',practice:'practice',quiz:'quiz',tricks:'tricks',flashcards:'flashcards',syllabus:'syllabus',sylchapter:'syllabus',revision:'revision',import:'import'};
@@ -10940,83 +11088,123 @@ var ED_TOPICS = ['सभी','राजनीति','अर्थव्यव�
 (function(){
   'use strict';
 
-  /* ---- IndexedDB for editorials ---- */
-  var ED_DB_NAME = 'ayush-prep-editorials-v1';
-  var ED_DB_VERSION = 1;
+  /* ---- IndexedDB for editorials (via EbookDB editorials store) ---- */
   var ED_STORE = 'editorials';
-  var edDbPromise = null;
+  var ED_LEGACY_DB_NAME = 'ayush-prep-editorials-v1';
 
-  function openEdDb(){
-    if(edDbPromise) return edDbPromise;
-    edDbPromise = new Promise(function(resolve, reject){
-      if(!window.indexedDB){ reject(new Error('IndexedDB unavailable')); return; }
-      var req = indexedDB.open(ED_DB_NAME, ED_DB_VERSION);
-      req.onupgradeneeded = function(){
-        var d = req.result;
-        if(!d.objectStoreNames.contains(ED_STORE)){
-          d.createObjectStore(ED_STORE, {keyPath:'id'});
-        }
-      };
-      req.onsuccess = function(){ resolve(req.result); };
-      req.onerror = function(){ reject(req.error || new Error('Cannot open editorials DB')); };
+  // Legacy one-time migration: copy ayush-prep-editorials-v1 editorials into EbookDB (same ids)
+  function migrateLegacyEditorials(){
+    return new Promise(function(resolve){
+      function attempt(){
+        try {
+          if(!window.indexedDB){ resolve(); return; }
+          var doIt = function(){
+            try {
+              if(!window.EbookDB || !window.EbookDB.put){ resolve(); return; }
+              var legacyReq = indexedDB.open(ED_LEGACY_DB_NAME, 1);
+              legacyReq.onupgradeneeded = function(){
+                var d = legacyReq.result;
+                if(d && !d.objectStoreNames.contains(ED_STORE)){
+                  d.createObjectStore(ED_STORE, {keyPath:'id'});
+                }
+              };
+              legacyReq.onerror = function(){ resolve(); };
+              legacyReq.onsuccess = function(){
+                var db = legacyReq.result;
+                function closeDb(){ try { db.close(); } catch(e){} }
+                try {
+                  var tx = db.transaction(ED_STORE, 'readonly');
+                  var getAllReq = tx.objectStore(ED_STORE).getAll();
+                  getAllReq.onsuccess = function(){
+                    var rows = getAllReq.result || [];
+                    closeDb();
+                    if(!rows.length){ resolve(); return; }
+                    Promise.all(rows.map(function(row){
+                      try {
+                        if(!row || !row.id) return Promise.resolve();
+                        var legacy = Object.assign({}, row);
+                        legacy.savedAt = legacy.savedAt || legacy.createdAt || Date.now();
+                        legacy.isBookmarked = !!legacy.isBookmarked;
+                        legacy.isCompleted = !!legacy.isCompleted;
+                        return Promise.resolve(window.EbookDB.put(ED_STORE, legacy)).catch(function(){});
+                      } catch(e){ return Promise.resolve(); }
+                    })).then(function(){ resolve(); }).catch(function(){ resolve(); });
+                  };
+                  getAllReq.onerror = function(){ closeDb(); resolve(); };
+                } catch(e){ closeDb(); resolve(); }
+              };
+            } catch(e){ resolve(); }
+          };
+          if(window.EbookDB && window.EbookDB.put){
+            doIt();
+          } else if(window.__ebookIdbReady){
+            Promise.resolve(window.__ebookIdbReady).then(function(){ doIt(); }).catch(function(){ doIt(); });
+          } else {
+            window.addEventListener('load', function(){ setTimeout(doIt, 0); }, {once:true});
+          }
+        } catch(e){ resolve(); }
+      }
+      attempt();
     });
-    return edDbPromise;
   }
 
-  function edTransaction(mode, fn){
-    return openEdDb().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction(ED_STORE, mode);
-        var store = tx.objectStore(ED_STORE);
-        fn(store, tx);
-        tx.oncomplete = function(){ resolve(); };
-        tx.onerror = function(){ reject(tx.error); };
-        tx.onabort = function(){ reject(tx.error); };
-      });
-    });
+  var edIdbReady = migrateLegacyEditorials().catch(function(){});
+  window.__edIdbReady = edIdbReady;
+
+  function afterIdbReady(){ window.__edIdbReady = window.__edIdbReady || Promise.resolve(); return window.__edIdbReady; }
+
+  // Merge editorial metadata defaults — one source of truth used by save paths
+  function normalizeEditorialMeta(ed){
+    if(!ed || typeof ed !== 'object') return ed;
+    if(ed.savedAt == null) ed.savedAt = ed.createdAt || Date.now();
+    ed.isBookmarked = !!ed.isBookmarked;
+    ed.isCompleted = !!ed.isCompleted;
+    return ed;
   }
 
   window.edDbGetAll = function(){
-    return openEdDb().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction(ED_STORE, 'readonly');
-        var req = tx.objectStore(ED_STORE).getAll();
-        req.onsuccess = function(){ resolve(req.result || []); };
-        req.onerror = function(){ reject(req.error); };
-      });
-    });
+    return afterIdbReady().then(function(){
+      try {
+        return Promise.resolve(window.EbookDB.getAll(ED_STORE)).then(function(list){ return Array.isArray(list) ? list : []; });
+      } catch(e){ return []; }
+    }).then(function(list){ return list || []; }, function(){ return []; });
   };
 
   window.edDbGet = function(id){
-    return openEdDb().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction(ED_STORE, 'readonly');
-        var req = tx.objectStore(ED_STORE).get(id);
-        req.onsuccess = function(){ resolve(req.result); };
-        req.onerror = function(){ reject(req.error); };
-      });
-    });
+    return afterIdbReady().then(function(){
+      try {
+        return window.EbookDB.getById(ED_STORE, id);
+      } catch(e){ return null; }
+    }).then(function(row){ return row || null; }, function(){ return null; });
   };
 
   window.edDbPut = function(ed){
-    return openEdDb().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction(ED_STORE, 'readwrite');
-        tx.objectStore(ED_STORE).put(ed);
-        tx.oncomplete = function(){ resolve(); };
-        tx.onerror = function(){ reject(tx.error); };
-      });
+    return afterIdbReady().then(function(){
+      try {
+        if(!ed || !ed.id) throw new Error('Editorial id missing');
+        normalizeEditorialMeta(ed);
+        return window.EbookDB.put(ED_STORE, ed);
+      } catch(e){
+        return Promise.reject(e);
+      }
+    }).then(function(){
+      return true;
+    }, function(e){
+      return Promise.reject(e);
     });
   };
 
   window.edDbDelete = function(id){
-    return openEdDb().then(function(db){
-      return new Promise(function(resolve, reject){
-        var tx = db.transaction(ED_STORE, 'readwrite');
-        tx.objectStore(ED_STORE).delete(id);
-        tx.oncomplete = function(){ resolve(); };
-        tx.onerror = function(){ reject(tx.error); };
-      });
+    return afterIdbReady().then(function(){
+      try {
+        return window.EbookDB.del(ED_STORE, id);
+      } catch(e){
+        return Promise.reject(e);
+      }
+    }).then(function(){
+      return true;
+    }, function(e){
+      return Promise.reject(e);
     });
   };
 
@@ -11219,6 +11407,29 @@ function escAttr(s){
     return '<span class="ed-word'+hlClass+'" data-word="'+escAttr(clean)+'">'+display+'</span>';
   }
 
+  /* ---- Full Hindi mode helpers ---- */
+  function edFullHindiParas(ed){
+    if(ed && typeof ed.fullHindi === 'string' && ed.fullHindi.trim()){
+      return ed.fullHindi.split(/\n\s*\n/).map(function(x){ return String(x||'').trim(); }).filter(Boolean);
+    }
+    // Backwards-compat fallback: join each paragraph's sent.hi sentences
+    var out = [];
+    if(ed && Array.isArray(ed.paragraphs)){
+      ed.paragraphs.forEach(function(para){
+        if(!Array.isArray(para)) return;
+        var join = [];
+        para.forEach(function(sent){
+          if(sent && sent.hi){
+            var t = String(sent.hi).trim();
+            if(t) join.push(t);
+          }
+        });
+        if(join.length) out.push(join.join(' '));
+      });
+    }
+    return out;
+  }
+
   /* ---- Build the reader HTML ---- */
   window.viewEditorialReader = function(id){
     var ed = window.__edCurrent || null;
@@ -11245,13 +11456,19 @@ function escAttr(s){
     if(ed.source) h += '<span class="ed-tag ed-tag-source">📌 '+escapeHtml(ed.source)+'</span>';
     if(ed.category) h += '<span class="ed-tag ed-tag-cat">📂 '+escapeHtml(ed.category)+'</span>';
     if(ed.tone) h += '<span class="ed-tag ed-tag-tone">🎭 '+escapeHtml(ed.tone)+'</span>';
+    h += '<span style="flex:1"></span>';
+    h += '<button type="button" class="ed-quick-btn'+(ed.isBookmarked?' on':'')+'" data-act="ed-bookmark" data-id="'+escapeHtml(ed.id)+'" title="'+(ed.isBookmarked?'Saved':'Save')+'">⭐ सेव करें</button>';
+    h += '<button type="button" class="ed-quick-btn'+(ed.isCompleted?' on done':'')+'" data-act="ed-complete" data-id="'+escapeHtml(ed.id)+'" title="'+(ed.isCompleted?'Completed':'Mark completed')+'">✓ पढ़ लिया</button>';
+    h += '<button type="button" class="ed-quick-btn ed-quick-del" data-act="ed-delete" data-id="'+escapeHtml(ed.id)+'" title="'+(isEn?'Delete editorial':'एडिटोरियल हटाएँ')+'" aria-label="'+(isEn?'Delete editorial':'एडिटोरियल हटाएँ')+'">🗑</button>';
     h += '</div>';
-    var headlineHtml = formatHighlightedText(ed.headline||'', ed);
-    h += '<h1 class="ed-headline">'+headlineHtml+'</h1>';
-    if(ed.summary && ed.summary.length){
-      h += '<ul class="ed-summary">';
-      ed.summary.forEach(function(s){ h += '<li>'+escapeHtml(s)+'</li>'; });
-      h += '</ul>';
+    if(mode !== 'full-hi'){
+      var headlineHtml = formatHighlightedText(ed.headline||'', ed);
+      h += '<h1 class="ed-headline">'+headlineHtml+'</h1>';
+      if(ed.summary && ed.summary.length){
+        h += '<ul class="ed-summary">';
+        ed.summary.forEach(function(s){ h += '<li>'+escapeHtml(s)+'</li>'; });
+        h += '</ul>';
+      }
     }
     h += '</div>';
 
@@ -11271,15 +11488,19 @@ function escAttr(s){
     h += '<div class="ed-toolbar">';
     h += '<div class="ed-toolbar-group"><label class="ed-tb-label">'+(isEn?'Hindi Mode':'हिंदी मोड')+'</label>';
     h += '<div class="ed-mode-btns">';
-    [['tap',isEn?'Tap-to-Reveal':'टैप-दिखाओ'],['line',isEn?'Line-by-Line':'लाइन-दर-लाइन'],['en',isEn?'English Only':'सिर्फ अंग्रेज़ी']].forEach(function(m){
+    [['tap',isEn?'Tap-to-Reveal':'टैप-दिखाओ'],['line',isEn?'Line-by-Line':'लाइन-दर-लाइन'],['en',isEn?'English Only':'सिर्फ अंग्रेज़ी'],['full-hi','पूरा हिंदी']].forEach(function(m){
       h += '<button type="button" class="ed-mode-btn'+(mode===m[0]?' on':'')+'" data-act="ed-mode" data-mode="'+m[0]+'">'+m[1]+'</button>';
     });
     h += '</div></div>';
-    h += '<div class="ed-toolbar-group"><button type="button" class="ed-tb-btn'+(hlOn?' on':'')+'" data-act="ed-hl-toggle">'+(isEn?'Highlights':'हाइलाइट')+' '+(hlOn?'ON':'OFF')+'</button></div>';
+    if(mode !== 'full-hi'){
+      h += '<div class="ed-toolbar-group"><button type="button" class="ed-tb-btn'+(hlOn?' on':'')+'" data-act="ed-hl-toggle">'+(isEn?'Highlights':'हाइलाइट')+' '+(hlOn?'ON':'OFF')+'</button></div>';
+    }
     h += '<div class="ed-toolbar-group"><button type="button" class="ed-tb-btn" data-act="ed-fs-dec">A−</button><button type="button" class="ed-tb-btn" data-act="ed-fs-inc">A+</button></div>';
     h += '</div>';
 
     // Voice bar
+    if(mode === 'full-hi'){ h += ''; }
+    else {
     h += '<div class="ed-voice-bar">';
     h += '<button type="button" class="ed-v-btn" data-act="ed-tts-play">▶ '+(isEn?'Listen':'सुनो')+'</button>';
     h += '<button type="button" class="ed-v-btn" data-act="ed-tts-pause">⏸</button>';
@@ -11294,10 +11515,27 @@ function escAttr(s){
     h += '</select>';
     h += '<label class="ed-v-hi"><input type="checkbox" data-act="ed-tts-hi"'+(tts.hi?' checked':'')+'> + Hindi</label>';
     h += '</div>';
+    }
 
     // Paragraphs
     h += '<div class="ed-paragraphs">';
-    if(ed.paragraphs && ed.paragraphs.length){
+    if(mode === 'full-hi'){
+      h += '<div class="ed-full-hindi">';
+      h += '<span class="ed-hindi-eyebrow">📰 '+(isEn?'Complete editorial in Hindi':'पूरी हिंदी में एडिटोरियल')+'</span>';
+      var headlineHi = (ed.headlineHi || '').trim();
+      if(headlineHi){
+        h += '<h2 class="ed-hindi-headline">'+escapeHtml(headlineHi)+'</h2>';
+      }
+      var hindiParas = edFullHindiParas(ed);
+      if(hindiParas.length){
+        hindiParas.forEach(function(para){
+          h += '<p class="ed-hindi-p">'+escapeHtml(para)+'</p>';
+        });
+      } else {
+        h += '<p class="ed-hindi-p">'+(isEn?'No Hindi text available for this editorial.':'इस एडिटोरियल के लिए कोई हिंदी टेक्स्ट उपलब्ध नहीं है।')+'</p>';
+      }
+      h += '</div>';
+    } else if(ed.paragraphs && ed.paragraphs.length){
       ed.paragraphs.forEach(function(para, pi){
         if(Array.isArray(para)){
           h += '<div class="ed-paragraph" data-pi="'+pi+'">';
@@ -11601,20 +11839,153 @@ function escAttr(s){
 
 })();
 
+/* ---- Editorial library search listeners ---- */
+document.addEventListener('input', function(e){
+  var inp = e.target && e.target.closest ? e.target.closest('#edLibrarySearch') : null;
+  if(inp){
+    window.__edLibSearch = inp.value || '';
+    // light debounce so typing stays responsive
+    clearTimeout(window.__edLibSearchT);
+    window.__edLibSearchT = setTimeout(function(){ if(window.renderEdList) renderEdList(window.__edSaved || []); }, 180);
+  }
+});
+
+// Backup restore file input
+document.addEventListener('change', function(e){
+  var inp = e.target && e.target.closest ? e.target.closest('#edBackupInput') : null;
+  if(inp && inp.files && inp.files[0]){
+    var file = inp.files[0];
+    var reader = new FileReader();
+    reader.onload = function(ev){
+      try {
+        var obj = JSON.parse(ev.target.result);
+        var records = Array.isArray(obj) ? obj : (obj && Array.isArray(obj.editorials) ? obj.editorials : null);
+        if(!records){ toast('❌ Backup फ़ाइल में editorials नहीं मिले', true); return; }
+        var touched = 0, skipped = 0;
+        var chain = Promise.resolve();
+        records.forEach(function(rec){
+          if(!rec || !rec.id){ skipped++; return; }
+          chain = chain.then(function(){
+            return window.edDbGet(rec.id).then(function(existing){
+              var merged = Object.assign({}, rec);
+              if(existing){
+                // don't clobber user-entered metadata/bookmarks/completion
+                merged.isBookmarked = !!(existing.isBookmarked || merged.isBookmarked);
+                merged.isCompleted = !!(existing.isCompleted || merged.isCompleted);
+                merged.savedAt = existing.savedAt || merged.savedAt || Date.now();
+              } else {
+                if(merged.savedAt == null) merged.savedAt = Date.now();
+                merged.isBookmarked = !!merged.isBookmarked;
+                merged.isCompleted = !!merged.isCompleted;
+              }
+              return window.edDbPut(merged).then(function(){ touched++; });
+            });
+          });
+        });
+        chain.then(function(){
+          toast('↑ Restored — '+touched+' editorials saved'+(skipped?(', '+skipped+' skipped'):''));
+          if(window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
+        }).catch(function(err){ toast('❌ Restore failed: '+err.message, true); });
+      } catch(err){ toast('❌ Backup parse error: '+err.message, true); }
+      // reset input so picking the same file again re-triggers change
+      try { inp.value = ''; } catch(e2){}
+    };
+    reader.readAsText(file);
+  }
+});
+
+/* ---- Editorial Delete (modal confirm, no browser confirm/alert) ---- */
+function openEditorialDeleteModal(opts){
+  var isEn = (localStorage.getItem('studybook:ui-language') === 'en');
+  var isAll = opts && opts.kind === 'all';
+  var heading = isAll ? '🗑 ' + (isEn ? 'Delete All Editorials' : 'सभी एडिटोरियल हटाएँ') : '🗑 ' + (isEn ? 'Delete Editorial' : 'एडिटोरियल हटाएँ');
+  var questionHtml = isAll
+    ? 'क्या सभी <b>' + (opts.count || 0) + '</b> एडिटोरियल को हटाना चाहते हैं?'
+    : 'क्या इस एडिटोरियल को हटाना चाहते हैं?';
+  var noteHtml = isAll ? '<div class="ed-delete-note">यह कार्रवाई स्थायी है और वापस नहीं ली जा सकती।</div>' : '';
+  var headlineHtml = isAll
+    ? ''
+    : '<div class="ed-delete-headline"><span aria-hidden="true">📰</span><span>' + esc(opts.headline || (isEn ? '(Untitled)' : '(बिना शीर्षक)')) + '</span></div>';
+  var confirmLabel = isAll ? 'हाँ, सब हटाएँ' : 'हाँ, हटाएँ';
+  var html = '<div class="mhead"><h3>' + heading + '</h3><button class="mini" data-act="close-modal" aria-label="बंद करें">✕</button></div>'
+    + '<div class="mbody">'
+    + '<p class="ed-delete-q">' + questionHtml + '</p>'
+    + headlineHtml
+    + noteHtml
+    + '</div>'
+    + '<div class="mfoot">'
+    + '<button type="button" class="btn ghost" data-act="close-modal">रद्द करें</button>'
+    + '<button type="button" class="btn delete-rose" id="edDeleteConfirm">🗑 ' + confirmLabel + '</button>'
+    + '</div>';
+  openModal(html);
+  var btn = document.getElementById('edDeleteConfirm');
+  if(btn){
+    btn.addEventListener('click', function(){
+      if(btn.disabled) return;
+      btn.disabled = true;
+      closeModal(true);
+      try { if(opts && opts.onConfirm) opts.onConfirm(); } catch(e){ console.warn('Editorial delete failed', e); }
+    });
+  }
+}
+function deleteEditorialById(id){
+  return window.edDbDelete(id).then(function(){
+    try { if(window.__edCurrent && String(window.__edCurrent.id) === String(id)) window.__edCurrent = null; } catch(e){}
+    try { if(state.edId === id){ if(window.goto) window.goto('#/editorial', true); else location.hash = '#/editorial'; } }
+    catch(e){ if(window.goto) window.goto('#/editorial', true); else location.hash = '#/editorial'; }
+    if(window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
+    /* brief toast, not sticky */
+    if(window.toast) window.toast('एडिटोरियल हटा दिया गया');
+  }).catch(function(e){
+    if(window.toast) window.toast('❌ ' + e.message, true);
+  });
+}
+function clearAllEditorials(){
+  return window.edDbGetAll().then(function(list){
+    var rows = Array.isArray(list) ? list : [];
+    var ids = rows.map(function(r){ return r && r.id; }).filter(Boolean);
+    return Promise.all(ids.map(function(id){ return window.edDbDelete(id).catch(function(){ return null; }); })).then(function(){
+      try { if(window.__edCurrent) window.__edCurrent = null; } catch(e){}
+      try { if(window.__edSaved) window.__edSaved = []; } catch(e){}
+      if(window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
+      if(window.toast) window.toast('সব एडिटोरियल हटा दिए गए');
+    });
+  }).catch(function(e){
+    if(window.toast) window.toast('❌ ' + e.message, true);
+  });
+}
+
 /* ---- Editorial Import Delegate (outside IIFE) ---- */
 window._edDoImport = function(obj){
-  window.edDbPut(obj).then(function(){
-    if(window.toast) window.toast('✅ '+(obj.headline||obj.id)+' imported');
-    if(window.wordCache !== undefined) window.wordCache = {};
-    if(window.edDbGetAll){
-      window.edDbGetAll().then(function(list){
-        list.sort(function(a,b){ return (b.id||'').localeCompare(a.id||''); });
-        if(window.renderEdList) window.renderEdList(list);
-      });
+  if(!obj || !obj.id){
+    if(window.toast) window.toast('❌ Import failed: editorial is missing an id', true);
+    return;
+  }
+  window.edDbGet(obj.id).then(function(existing){
+    var isUpdate = !!existing;
+    var record = Object.assign({}, obj);
+    // Preserve user-entered metadata on update (bookmark/completed + original savedAt)
+    if(isUpdate){
+      record.isBookmarked = !!(existing.isBookmarked || record.isBookmarked);
+      record.isCompleted = !!(existing.isCompleted || record.isCompleted);
+      record.savedAt = existing.savedAt || existing.createdAt || record.savedAt || Date.now();
+    } else {
+      if(record.savedAt == null) record.savedAt = Date.now();
+      record.isBookmarked = !!record.isBookmarked;
+      record.isCompleted = !!record.isCompleted;
     }
-    window.__edCurrent = obj;
-    var hash = '#/editorial/all/'+encodeURIComponent(obj.id);
-    if(window.goto){ window.goto(hash, true); } else { location.hash = hash; }
+    return window.edDbPut(record).then(function(){
+      if(window.toast){
+        if(isUpdate) window.toast('🔁 '+(record.headline||record.id)+' updated — same id, overwritten', false, 3500);
+        else window.toast('✅ '+(record.headline||record.id)+' imported');
+      }
+      if(window.wordCache !== undefined) window.wordCache = {};
+      var hash = '#/editorial/all/'+encodeURIComponent(record.id);
+      window.__edCurrent = record;
+      if(window.goto){ window.goto(hash, true); } else { location.hash = hash; }
+      // Library refresh happens on next render via renderEdList; also force a refresh if we are on the list view
+      if(!state.edId && window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
+    });
   }).catch(function(e){ if(window.toast) window.toast('❌ Save failed: '+e.message, true); });
 };
 
@@ -11891,45 +12262,141 @@ function viewEditorial(){
   h += '</div>';
   h += '</div>';
 
-  // List of saved editorials
+  // List of saved editorials (with backup + search + filter)
   h += '<div class="ed-list" id="edSavedList">';
-  // Loading placeholder - will be replaced when DB loads
-  h += '<div id="edLoadingMsg" style="text-align:center;padding:20px;color:var(--ink-3);font-size:13px">'+(isEn?'Loading saved editorials...':'सहेजे गए एडिटोरियल लोड हो रहे हैं...')+'</div>';
+  h += '<div class="ed-backup-row">';
+  h += '<button type="button" class="btn ghost sm" data-act="ed-backup-export">↓ Backup Export</button>';
+  h += '<button type="button" class="btn ghost sm" data-act="ed-backup-restore">↑ Restore</button>';
+  h += '<input type="file" id="edBackupInput" accept=".json,application/json" hidden>';
+  h += '<span style="margin-left:auto;font-size:11px;color:var(--ink-3)">ayushprep_editorials_backup.json</span>';
+  h += '</div>';
+  h += '<div class="ed-lib-tools">';
+  h += '<input type="search" id="edLibrarySearch" class="inp ed-search" placeholder="'+(isEn?'Search headline / category…':'Headline / category खोजें…')+'" value="'+esc(window.__edLibSearch||'')+'" aria-label="'+(isEn?'Search saved editorials':'सहेजे गए एडिटोरियल खोजें')+'">';
+  h += '<div class="ed-lib-pills" role="tablist" aria-label="Filter">';
+  h += '<button type="button" class="ed-lib-pill'+((window.__edLibFilter||'all')==='all'?' on':'')+'" data-act="ed-lib-filter" data-filter="all">सभी</button>';
+  h += '<button type="button" class="ed-lib-pill'+((window.__edLibFilter||'all')==='saved'?' on':'')+'" data-act="ed-lib-filter" data-filter="saved">⭐ Saved</button>';
+  h += '<button type="button" class="ed-lib-pill'+((window.__edLibFilter||'all')==='done'?' on':'')+'" data-act="ed-lib-filter" data-filter="done">✓ पढ़े हुए</button>';
+  h += '</div>';
+  h += '<button type="button" class="ed-toggle-all" id="edToggleAll" data-act="ed-toggle-all" aria-pressed="false" title="'+(isEn?'Show or hide all saved editorials':'सभी सहेजे गए एडिटोरियल दिखाएँ/छुपाएँ')+'">📂 '+(isEn?'Hide all editorials':'Sabhi एडिटोरियल छुपाएँ')+'</button>';
+  h += '</div>';
+  h += '<div id="edSavedListBody" class="ed-saved-list-body">';
+  h += '<div class="ed-lib-header" id="edLibHeader" hidden></div>';
+  h += '<div id="edLibLoading" class="ed-loading">'+(isEn?'Loading saved editorials…':'सहेजे गए एडिटोरियल लोड हो रहे हैं...')+'</div>';
+  h += '<div id="edLibCards" class="ed-lib-cards"></div>';
+  h += '</div>';
   h += '</div>';
 
   h += '</div>';
   return h;
 }
 
-window.renderEdList = function(list){
-  var el = document.getElementById('edSavedList');
-  if(!el) return;
-  // Hide loading message
-  var loadingMsg = document.getElementById('edLoadingMsg');
-  if(loadingMsg) loadingMsg.style.display = 'none';
+function sortEditorialsNewestFirst(list){
+  return (Array.isArray(list)?list:[]).slice().sort(function(a,b){
+    var sa = Number(a && a.savedAt) || (a && a.createdAt) || 0;
+    var sb = Number(b && b.savedAt) || (b && b.createdAt) || 0;
+    if(sb !== sa) return sb - sa;
+    return String((b && b.date) || '').localeCompare(String((a && a.date) || ''));
+  });
+}
+function filteredEditorials(list){
+  var raw = sortEditorialsNewestFirst(list);
+  var filter = window.__edLibFilter || 'all';
+  var q = String(window.__edLibSearch || '').trim().toLocaleLowerCase();
+  return raw.filter(function(ed){
+    if(!ed || !ed.id) return false;
+    if(filter === 'saved' && !ed.isBookmarked) return false;
+    if(filter === 'done' && !ed.isCompleted) return false;
+    if(q){
+      var hay = [ed.headline, ed.category, ed.tone, ed.date, ed.source].join(' ').toLocaleLowerCase();
+      if(!hay.includes(q)) return false;
+    }
+    return true;
+  });
+}
+function renderEditorialsLibrary(){
   var isEn = (localStorage.getItem('studybook:ui-language') === 'en');
-  if(!list || !list.length){
-    el.innerHTML = '<div class="emptyState" style="text-align:center;padding:32px"><div style="font-size:40px">📰</div><div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:8px">'+(isEn?'No editorials saved yet':'अभी कोई एडिटोरियल सेव नहीं है।')+'</div><div style="color:var(--ink-3);margin-top:6px;font-size:13px">'+(isEn?'Import a JSON file above to get started.':'शुरू करने के लिए ऊपर JSON फ़ाइल इम्पोर्ट करें।')+'</div></div>';
+  var loading = document.getElementById('edLibLoading');
+  var cards = document.getElementById('edLibCards');
+  if(loading) loading.style.display = 'none';
+  if(!cards) return;
+  // Show/hide-all toggle — keep in sync after re-render
+  var listBody = document.getElementById('edSavedListBody');
+  if(listBody) listBody.classList.toggle('collapsed', !!window.__edListHidden);
+  var toggleBtn = document.getElementById('edToggleAll');
+  if(toggleBtn){
+    toggleBtn.setAttribute('aria-pressed', window.__edListHidden ? 'true' : 'false');
+    toggleBtn.innerHTML = window.__edListHidden
+      ? (isEn ? '📂 Show all editorials' : '📂 Sabhi एडिटोरियल दिखाएँ')
+      : (isEn ? '📂 Hide all editorials' : '📂 Sabhi एडिटोरियल छुपाएँ');
+  }
+  var total = (window.__edSaved || []).length;
+  var header = document.getElementById('edLibHeader');
+  if(header){
+    header.hidden = false;
+    header.innerHTML = '<div class="ed-lib-header-title">📚 '+(isEn?'Saved editorials':'सहेजे गए एडिटोरियल')+' <span class="ed-lib-header-count">'+total+'</span></div>'
+      + (total >= 2 ? '<button type="button" class="ed-clear-all" data-act="ed-clear-all">🗑 सब हटाएँ</button>' : '');
+  }
+  var list = filteredEditorials(window.__edSaved || []);
+  // filter pills state
+  document.querySelectorAll('.ed-lib-pill').forEach(function(p){
+    p.classList.toggle('on', p.dataset.filter === (window.__edLibFilter || 'all'));
+  });
+  if(!(window.__edSaved || []).length){
+    cards.innerHTML = '<div class="emptyState" style="text-align:center;padding:32px"><div style="font-size:40px">📰</div><div style="font-size:16px;font-weight:700;color:var(--ink);margin-top:8px">'+(isEn?'No editorials saved yet':'अभी कोई एडिटोरियल सेव नहीं है।')+'</div><div style="color:var(--ink-3);margin-top:6px;font-size:13px">'+(isEn?'Import a JSON file above to get started.':'शुरू करने के लिए ऊपर JSON फ़ाइल इम्पोर्ट करें।')+'</div></div>';
+    return;
+  }
+  if(!list.length){
+    cards.innerHTML = '<div class="emptyState" style="text-align:center;padding:24px"><div style="font-size:26px">🔍</div><div style="font-size:14px;font-weight:700;color:var(--ink);margin-top:6px">'+(isEn?'No editorials match your search':'कोई एडिटोरियल नहीं मिला')+'</div></div>';
     return;
   }
   var html = '';
   list.forEach(function(ed){
-    html += '<div class="ed-list-item">';
+    html += '<article class="ed-list-item">';
     html += '<div class="ed-list-copy">';
-    html += '<div class="ed-list-title">'+(ed.headline?escapeHtml(ed.headline):'(Untitled)')+'</div>';
     html += '<div class="ed-list-meta">';
-    if(ed.date) html += '<span>📅 '+escapeHtml(ed.date)+'</span>';
-    if(ed.category) html += '<span>📂 '+escapeHtml(ed.category)+'</span>';
-    if(ed.tone) html += '<span>🎭 '+escapeHtml(ed.tone)+'</span>';
-    if(ed.source) html += '<span>📌 '+escapeHtml(ed.source)+'</span>';
-    html += '</div></div>';
+    if(ed.date) html += '<span class="ed-badge ed-badge-date">📅 '+esc(ed.date)+'</span>';
+    if(ed.category) html += '<span class="ed-badge">📂 '+esc(ed.category)+'</span>';
+    if(ed.tone) html += '<span class="ed-badge">🎭 '+esc(ed.tone)+'</span>';
+    if(ed.isCompleted) html += '<span class="ed-badge ed-badge-done">✓ पढ़ा</span>';
+    if(ed.isBookmarked) html += '<span class="ed-badge ed-badge-star">⭐</span>';
+    html += '</div>';
+    var cardHeadline = String(ed.headline || '(Untitled)').replace(/\{\{|\}\}/g, '').trim();
+    html += '<div class="ed-list-title">'+esc(cardHeadline || '(Untitled)')+'</div>';
+    html += '</div>';
     html += '<div class="ed-list-actions">';
-    html += '<button type="button" class="btn primary sm" data-act="ed-open" data-id="'+escapeHtml(ed.id)+'">'+(isEn?'Open':'खोलें')+' →</button>';
-    html += '<button type="button" class="btn ghost sm danger" data-act="ed-delete" data-id="'+escapeHtml(ed.id)+'" title="'+(isEn?'Delete':'हटाएँ')+'">🗑</button>';
-    html += '</div></div>';
+    html += '<button type="button" class="btn primary sm" data-act="ed-open" data-id="'+esc(ed.id)+'">'+(isEn?'Read':'पढ़ें')+'</button>';
+    html += '<button type="button" class="btn ghost sm'+(ed.isBookmarked?' on':'')+'" data-act="ed-bookmark" data-id="'+esc(ed.id)+'">'+(ed.isBookmarked?'⭐ सेव किया':'⭐ सेव करें')+'</button>';
+    html += '<button type="button" class="btn ghost sm danger" data-act="ed-delete" data-id="'+esc(ed.id)+'" title="'+(isEn?'Delete editorial':'एडिटोरियल हटाएँ')+'">🗑 हटाएँ</button>';
+    html += '</div></article>';
   });
-  el.innerHTML = html;
-};
+  cards.innerHTML = html;
+}
+function renderEdList(list){
+  window.__edSaved = sortEditorialsNewestFirst(Array.isArray(list) ? list : []);
+  renderEditorialsLibrary();
+}
+function refreshEditorialsLibrary(){
+  if(!document.getElementById('edLibCards')){
+    return Promise.resolve(false);
+  }
+  var loading = document.getElementById('edLibLoading');
+  if(loading) loading.style.display = '';
+  var p;
+  try {
+    p = Promise.resolve(window.edDbGetAll()).then(function(list){
+      renderEdList(Array.isArray(list) ? list : []);
+    }).catch(function(e){
+      console.warn('Editorials load failed', e);
+      renderEdList([]);
+    });
+  } catch(e){
+    console.warn('Editorials load failed', e);
+    p = Promise.resolve(renderEdList([]));
+  }
+  return p.then(function(){ return true; }, function(){ return false; });
+}
+window.refreshEditorialsLibrary = refreshEditorialsLibrary;
+window.renderEdList = renderEdList;
 
 /* ---- Validate editorial JSON ---- */
 window.validateEditorial = function(obj){
@@ -18679,11 +19146,19 @@ document.addEventListener('click',function(e){
     }
     case 'ed-del': {
       var id=el.dataset.id;
-      if(!confirm('इस Editorial को हटाना है?'))return;
-      deleteEditorial(id);
-      toast('Editorial हटा दिया गया');
-      if(state.edId===id){if(window.goto)window.goto('#/editorial',true);else location.hash='#/editorial';}
-      else render();
+      var legacyEd = null;
+      try { ensureEditorials(); legacyEd = DB.editorials.find(function(x){ return x.id === id; }); } catch(e){}
+      openEditorialDeleteModal({
+        kind:'single',
+        id:id,
+        headline: legacyEd ? (legacyEd.title || '(Untitled)') : '(Untitled)',
+        onConfirm: function(){
+          deleteEditorial(id);
+          toast('Editorial हटा दिया गया');
+          if(state.edId===id){if(window.goto)window.goto('#/editorial',true);else location.hash='#/editorial';}
+          else render();
+        }
+      });
       break;
     }
     case 'ed-edit': {
@@ -18760,12 +19235,112 @@ document.addEventListener('click',function(e){
     }
     case 'ed-delete': {
       var id=el.dataset.id;
-      if(!confirm('इस Editorial को हमेशा के लिए हटाना है?'))break;
-      window.edDbDelete(id).then(function(){
-        toast('🗑 Deleted');
-        if(state.edId===id){if(window.goto)window.goto('#/editorial',true);else location.hash='#/editorial';}
-        else window.edDbGetAll().then(function(list){list.sort(function(a,b){return (b.id||'').localeCompare(a.id||'');});window.renderEdList(list);});
+      var edForModal = (window.__edSaved || []).find(function(x){ return String(x.id) === String(id); });
+      if(!edForModal && window.__edCurrent && String(window.__edCurrent.id) === String(id)) edForModal = window.__edCurrent;
+      openEditorialDeleteModal({
+        kind:'single',
+        id:id,
+        headline: edForModal ? (edForModal.headline || '(Untitled)') : '(Untitled)',
+        onConfirm: function(){ deleteEditorialById(id); }
+      });
+      break;
+    }
+    case 'ed-clear-all': {
+      var count = (window.__edSaved || []).length;
+      openEditorialDeleteModal({
+        kind:'all',
+        count:count,
+        onConfirm: function(){ clearAllEditorials(); }
+      });
+      break;
+    }
+    case 'ed-lib-filter': {
+      window.__edLibFilter = el.dataset.filter || 'all';
+      if(window.renderEdList) renderEdList(window.__edSaved || []);
+      break;
+    }
+    case 'ed-toggle-all': {
+      var toggleBody = document.getElementById('edSavedListBody');
+      if(!toggleBody) break;
+      var collapse = !toggleBody.classList.contains('collapsed');
+      toggleBody.classList.toggle('collapsed', collapse);
+      window.__edListHidden = collapse;
+      // Sync the button immediately (label + pressed state)
+      var isEnT = (localStorage.getItem('studybook:ui-language') === 'en');
+      el.setAttribute('aria-pressed', collapse ? 'true' : 'false');
+      el.innerHTML = collapse
+        ? (isEnT ? '📂 Show all editorials' : '📂 Sabhi एडिटोरियल दिखाएँ')
+        : (isEnT ? '📂 Hide all editorials' : '📂 Sabhi एडिटोरियल छुपाएँ');
+      // When revealing, guarantee ALL editorials are shown (reset filter + search)
+      if(!collapse){
+        window.__edLibFilter = 'all';
+        window.__edLibSearch = '';
+        var sInput = document.getElementById('edLibrarySearch');
+        if(sInput) sInput.value = '';
+        if(window.renderEdList) renderEdList(window.__edSaved || []);
+      }
+      break;
+    }
+    case 'ed-bookmark': {
+      var id=el.dataset.id;
+      window.edDbGet(id).then(function(ed){
+        if(!ed) return;
+        ed.isBookmarked = !ed.isBookmarked;
+        return window.edDbPut(ed).then(function(){
+          toast(ed.isBookmarked?'⭐ Saved':'⭐ Removed');
+          if(state.edId===id && window.__edCurrent){ window.__edCurrent.isBookmarked = ed.isBookmarked; }
+          // Reflect in-place on quick buttons in the reader (list cards refresh below)
+          document.querySelectorAll('.ed-quick-btn[data-act="ed-bookmark"]').forEach(function(btn){
+            if(btn.getAttribute('data-id') !== id) return;
+            btn.classList.toggle('on', ed.isBookmarked);
+            btn.textContent = '⭐ सेव करें';
+            btn.title = ed.isBookmarked ? 'Saved' : 'Save';
+          });
+          if(window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
+        });
       }).catch(function(e){toast('❌ '+e.message,true);});
+      break;
+    }
+    case 'ed-complete': {
+      var id=el.dataset.id;
+      window.edDbGet(id).then(function(ed){
+        if(!ed) return;
+        ed.isCompleted = !ed.isCompleted;
+        return window.edDbPut(ed).then(function(){
+          toast(ed.isCompleted?'✓ पढ़ा — completed':'Completed undone');
+          if(state.edId===id && window.__edCurrent){ window.__edCurrent.isCompleted = ed.isCompleted; }
+          document.querySelectorAll('.ed-quick-btn[data-act="ed-complete"]').forEach(function(btn){
+            if(btn.getAttribute('data-id') !== id) return;
+            btn.classList.toggle('on', ed.isCompleted);
+            btn.classList.toggle('done', ed.isCompleted);
+            btn.textContent = '✓ पढ़ लिया';
+            btn.title = ed.isCompleted ? 'Completed' : 'Mark completed';
+          });
+          if(window.refreshEditorialsLibrary) window.refreshEditorialsLibrary();
+        });
+      }).catch(function(e){toast('❌ '+e.message,true);});
+      break;
+    }
+    case 'ed-backup-export': {
+      window.edDbGetAll().then(function(list){
+        var records = (Array.isArray(list)?list:[]).map(function(row){ return Object.assign({}, row); });
+        var payload = { app:'ayush-prep', kind:'editorials-backup', version:1, exportedAt:Date.now(), count:records.length, editorials:records };
+        var blob = new Blob([JSON.stringify(payload, null, 2)], {type:'application/json'});
+        var url = URL.createObjectURL(blob);
+        var a = document.createElement('a');
+        a.href = url;
+        a.download = 'ayushprep_editorials_backup.json';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        setTimeout(function(){ URL.revokeObjectURL(url); }, 1000);
+        toast('↓ Backup exported — '+records.length+' editorials');
+      }).catch(function(e){ toast('❌ Backup failed: '+e.message, true); });
+      break;
+    }
+    case 'ed-backup-restore': {
+      var inp2 = document.getElementById('edBackupInput');
+      if(inp2) inp2.click();
       break;
     }
     case 'ed-mode': {
@@ -21382,14 +21957,16 @@ showStorageStatus();
 /* Ebook-only IndexedDB bridge. The legacy studybook:v3 library is intentionally untouched. */
 (function(){
 'use strict';
-var DB_NAME='ayush-prep-ebooks-v1', DB_VERSION=1, dbPromise;
-function open(){if(dbPromise)return dbPromise;dbPromise=new Promise(function(resolve,reject){var r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=function(){var d=r.result;[['books','id',['title']],['chapters','id',['bookId']],['subchapters','id',['chapterId','bookId']],['questions','id',['subchapterId','chapterId','bookId']]].forEach(function(x){var s=d.objectStoreNames.contains(x[0])?r.transaction.objectStore(x[0]):d.createObjectStore(x[0],{keyPath:x[1]});x[2].forEach(function(k){if(!s.indexNames.contains(k))s.createIndex(k,k,{unique:false});});});};r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error||Error('IndexedDB open failed'));};});return dbPromise;}
+var DB_NAME='ayush-prep-ebooks-v1', DB_VERSION=2, dbPromise;
+function open(){if(dbPromise)return dbPromise;dbPromise=new Promise(function(resolve,reject){var r=indexedDB.open(DB_NAME,DB_VERSION);r.onupgradeneeded=function(){var d=r.result;[['books','id',['title']],['chapters','id',['bookId']],['subchapters','id',['chapterId','bookId']],['questions','id',['subchapterId','chapterId','bookId']]].forEach(function(x){var s=d.objectStoreNames.contains(x[0])?r.transaction.objectStore(x[0]):d.createObjectStore(x[0],{keyPath:x[1]});x[2].forEach(function(k){if(!s.indexNames.contains(k))s.createIndex(k,k,{unique:false});});});if(!d.objectStoreNames.contains('editorials'))d.createObjectStore('editorials',{keyPath:'id'});};r.onsuccess=function(){resolve(r.result);};r.onerror=function(){reject(r.error||Error('IndexedDB open failed'));};});return dbPromise;}
 function req(r){return new Promise(function(ok,no){r.onsuccess=function(){ok(r.result);};r.onerror=function(){no(r.error);};});}
 function transaction(names,mode,fn){return open().then(function(d){return new Promise(function(resolve,reject){var tx=d.transaction(names,mode);try{fn(tx,resolve);}catch(e){try{tx.abort();}catch(_){}reject(e);}tx.oncomplete=function(){resolve();};tx.onerror=tx.onabort=function(){reject(tx.error||Error('IndexedDB transaction failed'));};});});}
 function EbookDB(){};
 EbookDB.prototype.getByIndex=function(store,index,key){return open().then(function(d){return req(d.transaction(store,'readonly').objectStore(store).index(index).getAll(key));});};
 EbookDB.prototype.getById=function(store,key){return open().then(function(d){return req(d.transaction(store,'readonly').objectStore(store).get(key));});};
 EbookDB.prototype.put=function(store,row){return transaction([store],'readwrite',function(tx){tx.objectStore(store).put(row);});};
+EbookDB.prototype.getAll=function(store){return open().then(function(d){return req(d.transaction(store,'readonly').objectStore(store).getAll());});};
+EbookDB.prototype.del=function(store,id){return transaction([store],'readwrite',function(tx){tx.objectStore(store).delete(id);});};
 EbookDB.prototype.addQuestions=function(rows){return transaction(['questions'],'readwrite',function(tx){var s=tx.objectStore('questions');rows.forEach(function(x){s.put(x);});});};
 EbookDB.prototype.removeBook=function(id){return transaction(['books','chapters','subchapters','questions'],'readwrite',function(tx){['questions','subchapters','chapters'].forEach(function(n){var s=tx.objectStore(n),idx=n==='questions'?'bookId':n==='subchapters'?'bookId':'bookId',c=s.index(idx).openCursor(IDBKeyRange.only(id));c.onsuccess=function(){var cur=c.result;if(cur){cur.delete();cur.continue();}};});tx.objectStore('books').delete(id);});};
 EbookDB.prototype.loadSubchapter=function(id){return this.getByIndex('questions','subchapterId',id).then(function(rows){return rows.sort(function(a,b){return (a.orderIndex||0)-(b.orderIndex||0);});});};
@@ -21831,6 +22408,434 @@ html[data-theme="dark"] .aim-autoplay-btn,body.dark .aim-autoplay-btn{color:#bde
 <style id="ebook-zoom-style">.ep-option-image{display:block;max-width:min(100%,240px);max-height:130px;object-fit:contain;background:#fff;border-radius:6px;padding:4px;margin:3px 0}.ebook-lang-fallback{font-size:10px;color:#687a70;background:#eef2ef;padding:3px 7px;border-radius:99px;align-self:center}.ep-figure-image.ebook-zoom-figure{background:#fff!important;border-radius:10px;padding:8px;max-width:100%;height:auto;object-fit:contain}.ebook-zoom-figure img{cursor:zoom-in}.ebook-zoom-figure.image-missing:after{content:'Image missing: ' attr(data-missing-label);display:block;padding:10px;color:#8b3b34;font-size:12px}.ebook-image-lightbox{position:fixed;inset:0;z-index:101500;background:#000e;display:grid;place-items:center;padding:12px}.ebook-image-lightbox img{max-width:100%;max-height:88dvh;object-fit:contain;background:#fff;border-radius:8px;padding:6px;touch-action:pinch-zoom}.ebook-image-lightbox button{position:absolute;top:12px;right:12px;width:44px;height:44px;border:0;border-radius:50%;font-size:25px;background:#fff;color:#222}</style><script>(function(){document.addEventListener('error',function(e){var im=e.target;if(im&&im.matches&&im.matches('[data-ebook-zoom]')){im.style.display='none';im.parentNode.classList.add('image-missing');im.parentNode.setAttribute('data-missing-label',im.getAttribute('data-image-label')||'image');}},true);document.addEventListener('click',function(e){var im=e.target.closest('[data-ebook-zoom]');if(!im||im.style.display==='none')return;var box=document.createElement('div');box.className='ebook-image-lightbox';box.innerHTML='<button type="button" aria-label="Close">×</button><img alt="Zoomed question figure">';box.querySelector('img').src=im.src;document.body.appendChild(box);box.addEventListener('click',function(ev){if(ev.target===box||ev.target.tagName==='BUTTON')box.remove();});});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.querySelectorAll('.ebook-image-lightbox').forEach(function(x){x.remove();});});})();</script><script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6dc021a0e558fbe',t:'MTc5NzkwOTgxMA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6dc021a0e558fbe',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e5084feaf48fbe',t:'MTc5ODAwNDQzNg=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e5084feaf48fbe',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
 <script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
-<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e55a098849cf34',t:'MTc5ODAwNzc4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e55a098849cf34',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6e55a098849cf34',t:'MTc5ODAwNzc4Mw=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6e55a098849cf34',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><!-- ================= ROYAL NAVY THEME (add-on) ================= -->
+<style id="navy-theme">
+/* Deep midnight-navy + royal-blue + gold — AkashNiti-inspired */
+html[data-theme="navy"]{
+  color-scheme:dark;
+  --bg:#10131c;
+  --bg-2:#151a26;
+  --panel:#1a2130;
+  --panel-2:#212a40;
+  --ink:#f2f6ff;
+  --ink-2:#b9c3d9;
+  --ink-3:#8490ab;
+  --line:#2a3552;
+  --line-2:#3d4a70;
+  --brand:#2b66ef;
+  --brand-2:#1d4ed8;
+  --brand-soft:#1b2c55;
+  --hero:#0a3b8f;
+  --hero-ink:#ffffff;
+  --ok:#39d3b3;
+  --ok-soft:#0e2b26;
+  --ok-line:#166d5c;
+  --bad:#f9798e;
+  --bad-soft:#331c26;
+  --bad-line:#6e3a49;
+  --warn:#f0c050;
+  --gold:#f0c050;
+  --purple:#7060f0;
+  --glass-nav:rgba(7,19,46,.82);
+  --glass-panel:rgba(26,33,48,.92);
+  --sheen:inset 0 1px 0 rgba(255,255,255,.08);
+  --shadow-rgb:0,0,0;
+  --sh-1:0 1px 2px rgba(0,0,0,.3),0 4px 14px -8px rgba(0,0,0,.5);
+  --sh-2:0 2px 6px rgba(0,0,0,.3),0 18px 38px -20px rgba(0,0,0,.6);
+  --sh-3:0 10px 28px -12px rgba(0,0,0,.55),0 40px 90px -36px rgba(0,0,0,.8);
+  --sh-lift:0 2px 6px rgba(0,0,0,.32),0 22px 46px -18px rgba(0,0,0,.66);
+}
+html[data-theme="navy"] body{
+  background:var(--bg);
+  background-image:
+    radial-gradient(ellipse 95% 42% at 50% -10%, rgba(42,91,185,.34), transparent 70%),
+    radial-gradient(circle at 6% 26%, rgba(43,102,239,.16) 0 2px, transparent 3px),
+    radial-gradient(circle at 94% 18%, rgba(240,192,80,.12) 0 2px, transparent 3px);
+  background-size:100% 100%, 170px 170px, 210px 210px;
+  background-attachment:fixed;
+}
+html[data-theme="navy"] ::selection{background:rgba(240,192,80,.34);color:#fff}
+html[data-theme="navy"] :focus-visible{outline:2px solid #f0c050;outline-offset:2px;border-radius:6px}
+html[data-theme="navy"] button{outline-color:rgba(240,192,80,.85)}
+
+/* ---------- deeper Royal Navy coverage (added in QA pass) ---------- */
+html[data-theme="navy"] .crumbs{color:#8490ab}
+html[data-theme="navy"] .crumbs a{color:#b9c3d9}
+html[data-theme="navy"] .crumbs a:hover{color:#f0c050}
+html[data-theme="navy"] .crumbs b{color:#f2f6ff}
+
+/* per-subject color accents: lightened tints for contrast on dark navy */
+html[data-theme="navy"] .eyebrow{color:color-mix(in srgb,var(--c,#8ea0ff) 52%,#ffffff)!important}
+html[data-theme="navy"] .banner h1{color:#f5f8ff!important}
+html[data-theme="navy"] .banner .sub{color:#c3cfec!important}
+html[data-theme="navy"] .stg-bridge-r{color:#f0c050!important}
+html[data-theme="navy"] .topic .tmeta .qcount{color:color-mix(in srgb,var(--c,#8ea0ff) 52%,#ffffff)!important}
+html[data-theme="navy"] .syl-card-ico{color:color-mix(in srgb,var(--c,#8ea0ff) 52%,#ffffff)!important}
+html[data-theme="navy"] .subj .subj-qtotal b,
+html[data-theme="navy"] .home-subjects .subj .subj-qtotal b,
+html[data-theme="navy"] .subj-grid .subj .subj-qtotal b{color:color-mix(in srgb,var(--c,#8ea0ff) 55%,#ffffff)!important}
+html[data-theme="navy"] .subchip .sc{background:linear-gradient(135deg,#2b66ef,#1d4ed8);color:#fff}
+html[data-theme="navy"] .hub-tag,
+html[data-theme="navy"] .tlist-tag{color:color-mix(in srgb,var(--c,#8ea0ff) 55%,#ffffff)!important}
+
+/* syl-checklist: dark-green -> royal-blue/gold */
+html[data-theme="navy"] .syl-checklist-summary{border-color:#2b3550!important;box-shadow:4px 4px 0 rgba(0,0,0,.5)!important;background:#1a2130}
+html[data-theme="navy"] .syl-checklist-summary>strong{color:#f0c050!important}
+html[data-theme="navy"] .syl-checklist-eyebrow{color:#f0c050!important}
+html[data-theme="navy"] .syl-checklist-progress{background:#263043!important}
+html[data-theme="navy"] .syl-checklist-progress>i{background:linear-gradient(90deg,#2b66ef,#f0c050)!important}
+html[data-theme="navy"] .syl-checklist-subject-button{border-color:#2b3550!important;box-shadow:3px 3px 0 rgba(0,0,0,.45)!important}
+html[data-theme="navy"] .syl-checklist-icon{background:rgba(240,192,80,.13)!important;border-color:rgba(240,192,80,.45)!important}
+html[data-theme="navy"] .syl-checklist-subject-button strong,
+html[data-theme="navy"] .syl-checklist-arrow,
+html[data-theme="navy"] .syl-checklist-chevron{color:#f0c050!important}
+html[data-theme="navy"] .syl-checklist-count{border-color:#8a6f2f!important;background:#2b3552!important;color:#f0c050!important}
+html[data-theme="navy"] .syl-checklist-add-topic{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;border-color:#1a47c2!important;box-shadow:3px 3px 0 #122450!important;color:#fff}
+html[data-theme="navy"] .syl-checklist-empty{border-color:#3d4a70!important;background:rgba(43,102,239,.12)!important;color:#c3cfec!important}
+html[data-theme="navy"] .syl-checklist-row{border-bottom:1px solid rgba(43,102,239,.22)!important}
+html[data-theme="navy"] .syl-checklist-children{border-top:1px solid rgba(43,102,239,.32)!important;background:rgba(43,102,239,.08)!important}
+html[data-theme="navy"] .syl-checklist-details{border-color:#2b3550!important;box-shadow:3px 3px 0 rgba(0,0,0,.4)!important}
+html[data-theme="navy"] .syl-check-dialog-backdrop{background:rgba(4,8,20,.78)!important}
+html[data-theme="navy"] .syl-check-dialog{border-color:#2b3550!important;box-shadow:6px 6px 0 rgba(0,0,0,.55)!important}
+html[data-theme="navy"] .syl-check-dialog-actions button.save{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;border-color:#1a47c2!important;box-shadow:2px 2px 0 #122450!important}
+html[data-theme="navy"] .syl-check-dialog-label input{border-color:#2a3552!important;outline-color:#2b66ef!important}
+html[data-theme="navy"] .syl-overall-progress{border-color:#2b3550!important;background:#263043!important}
+html[data-theme="navy"] .syl-overall-progress i{background:linear-gradient(90deg,#2b66ef,#f0c050)!important}
+html[data-theme="navy"] .syl-checklist-details[open]>summary{border-bottom-color:#2b3550}
+
+/* ===== Quiz runner: paint it in Royal Navy ===== */
+html[data-theme="navy"] .exam-shell .ex-top-l,
+html[data-theme="navy"] .exam-shell .ex-top-r{color:#e6ecff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-set-name{color:#dbe5ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-home-ic{color:#7ea8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-ic,
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-fonts,
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-fonts button,
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-analytics-toggle{background:rgba(22,36,60,.8)!important;color:#dbe5ff!important;border-color:rgba(125,165,220,.3)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-stage{background:rgba(56,189,248,.14)!important;color:#7dd3fc!important;border-color:rgba(56,189,248,.32)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-timer-chip{background:rgba(240,192,80,.14)!important;color:#f3d9a0!important;border:1px solid rgba(240,192,80,.32)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium{background:#0d1729!important;color:#f2f6ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-qcard{background:#141a28!important;color:#f2f6ff!important;border-color:#2a3552!important;box-shadow:var(--sh-2)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-qtitle{color:#f5f8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-qnum{color:#7ea8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-tag{background:rgba(43,102,239,.2)!important;color:#b9c8ff!important;border-color:rgba(59,110,240,.4)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-chapter-tag{background:rgba(43,102,239,.22)!important;color:#b9c8ff!important;border-color:rgba(59,110,240,.4)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-qnum{color:#7ea8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-qmeta{color:#8490ab!important;border-color:#2a3552!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt{background:#1a2130!important;color:#f2f6ff!important;border-color:#2a3552!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt:not(.picked):hover{background:#223052!important;border-color:#3d4a70!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.picked{background:rgba(43,102,239,.28)!important;border-color:#2b66ef!important;color:#ffffff!important;box-shadow:inset 0 0 0 1px #2b66ef!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.picked .key{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;border-color:#2b66ef!important;color:#ffffff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt .key{background:#1a2130!important;border-color:#3d4a70!important;color:#b9c3d9!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt .mark{color:#7ea8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt:not(.picked):not(:disabled):hover .lbl{color:#f5f8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.is-right{background:linear-gradient(135deg,#10b981,#047857)!important;border-color:#34d399!important;color:#ffffff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.is-right .lbl{color:#ffffff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.is-right .key{color:#ffffff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.22)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.is-wrong{background:linear-gradient(135deg,#f43f5e,#be123c)!important;border-color:#fb7185!important;color:#ffffff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.is-wrong .lbl{color:#ffffff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium button.ex-opt.is-wrong .key{color:#ffffff!important;border-color:rgba(255,255,255,.5)!important;background:rgba(255,255,255,.22)!important}
+
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-tool{background:#1a2130!important;color:#c3cfec!important;border-color:#2a3552!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-actions{background:#141a28!important;border-color:#2a3552!important;box-shadow:var(--sh-2)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-act-btn,
+html[data-theme="navy"] .exam-shell.quiz-premium #quizSkip{background:#1a2130!important;color:#c3cfec!important;border:1px solid #2a3552!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-act-btn.on{background:rgba(240,192,80,.18)!important;color:#f3d9a0!important;border-color:rgba(240,192,80,.5)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-act-mid{color:#8490ab!important}
+html[data-theme="navy"] .exam-shell.quiz-premium #quizNext,
+html[data-theme="navy"] .exam-shell.quiz-premium #quizNext.primary{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;color:#ffffff!important;border:0!important;box-shadow:0 6px 16px -6px rgba(43,102,239,.6)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-side{background:#1a2130!important;color:#f2f6ff!important;border-color:#2a3552!important;box-shadow:var(--sh-2)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-side-head,
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-side-head b{color:#f5f8ff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-prog{background:#2a3552!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-prog i{background:linear-gradient(90deg,#2b66ef,#f0c050)!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-legend{color:#8490ab!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-grid .ex-pal{background:#1a2130!important;border-color:#2a3552!important;color:#b9c3d9!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-grid .ex-pal.ans{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;border-color:#2b66ef!important;color:#ffffff!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-grid .ex-pal.seen:not(.ans){background:#2a3552!important;border-color:#3d4a70!important;color:#b9c3d9!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-grid .ex-pal.mark{outline:2px solid #f0c050!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-grid .ex-pal.cur{box-shadow:0 0 0 3px #f0c050!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .quiz-palette-grid .ex-pal.mark::after{background:#f0c050!important;border-color:#1a2130!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-final-submit{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;color:#ffffff!important;border:0!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-side-x{background:#1a2130!important;color:#c3cfec!important;border-color:#2a3552!important}
+html[data-theme="navy"] .exam-shell.quiz-premium .ex-submit-inline{background:rgba(43,102,239,.2)!important;color:#c3cfec!important;border-color:rgba(59,110,240,.4)!important}
+
+/* ---------- Quiz detailed-result dashboard (dark navy) ---------- */
+html[data-theme="navy"] .result.quiz-detailed-result,
+html[data-theme="navy"] .result.practice-marks-result{background:transparent!important;border:0!important;color:#f2f6ff!important;box-shadow:none!important;padding:0!important}
+html[data-theme="navy"] .result.quiz-detailed-result .wrap,
+html[data-theme="navy"] .wrap:has(.quiz-detailed-result){max-width:1380px}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero{background:linear-gradient(112deg,#0a3b8f,#14265a)!important;color:#fff!important;border:1px solid #2b3550!important;box-shadow:0 12px 34px -18px rgba(0,0,0,.6)!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero-label{color:#f0c050!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero-label span{color:#fff!important;opacity:.5}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero-label small{color:#9db4e8!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .ring .bgc{stroke:rgba(255,255,255,.16)!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .ring .fgc{stroke:#f0c050!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .ring .val{color:#fff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .ring .val small{color:#c8d4ef!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero h2{color:#fff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .sub{color:#c9d4ee!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .mkrow .mkbadge,
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .mkrow .mkbadge.total,
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .mkrow .mkbadge.ok,
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .mkrow .mkbadge.no,
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .mkrow .mkbadge.skip{background:rgba(255,255,255,.1)!important;border:1px solid rgba(255,255,255,.24)!important;color:#f2f6ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .btn{background:rgba(255,255,255,.12)!important;color:#f2f6ff!important;border:1px solid rgba(255,255,255,.22)!important;box-shadow:none!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-hero .btn.primary{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;color:#ffffff!important;border:0!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-dashboard{border:0!important;background:transparent!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-section-heading>span,
+html[data-theme="navy"] .quiz-detailed-result .qa-eyebrow{color:#f0c050!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-section-heading h3{color:#f5f8ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-section-heading p,
+html[data-theme="navy"] .quiz-detailed-result .qa-note{color:#8490ab!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-metric{background:#141a28!important;border-color:#2a3552!important;box-shadow:none!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-metric span{color:#8490ab!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-metric b{color:#f5f8ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-metric small{color:#8490ab!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-panel,
+html[data-theme="navy"] .quiz-detailed-result .qa-palette-panel,
+html[data-theme="navy"] .quiz-detailed-result .qa-table-wrap{background:#141a28!important;border-color:#2a3552!important;box-shadow:none!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-panel h4{color:#f5f8ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-break-row,
+html[data-theme="navy"] .quiz-detailed-result .qa-scoreline{color:#b9c3d9!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-break-row b,
+html[data-theme="navy"] .quiz-detailed-result .qa-break-row small,
+html[data-theme="navy"] .quiz-detailed-result .qa-scoreline b{color:#f5f8ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-bar{background:#263043!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-table{color:#c3cfec!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-table th{background:#1a2130!important;color:#8490ab!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-table td{color:#d6ddf0!important;border-color:#2a3552!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-table th,
+html[data-theme="navy"] .quiz-detailed-result .qa-table td{border-bottom-color:#2a3552!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-insights{background:rgba(240,192,80,.09)!important;border-color:rgba(240,192,80,.3)!important;color:#f3d9a0!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-time-extremes span{background:#141a28!important;border-color:#2a3552!important;color:#b9c3d9!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-time-extremes b{color:#f5f8ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-palette-top h4{color:#f5f8ff!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-palette-key{color:#8490ab!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-question-meta span{background:#1a2130!important;color:#b9c3d9!important;border-color:#2a3552!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-review-option{background:#1a2130!important;border-color:#2a3552!important;color:#c3cfec!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-review-option.is-correct{background:rgba(57,211,179,.13)!important;border-color:rgba(57,211,179,.38)!important;color:#5eead4!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-review-option.is-wrong{background:rgba(249,121,142,.13)!important;border-color:rgba(249,121,142,.38)!important;color:#fda4af!important}
+html[data-theme="navy"] .quiz-detailed-result .analysis-filter{background:#141a28!important;color:#b9c3d9!important;border-color:#2a3552!important}
+html[data-theme="navy"] .quiz-detailed-result .analysis-filter.on{background:linear-gradient(135deg,#2b66ef,#1d4ed8)!important;color:#fff!important;border-color:#2b66ef!important}
+html[data-theme="navy"] .quiz-detailed-result .review{gap:10px}
+html[data-theme="navy"] .quiz-detailed-result .rev{background:#141a28!important;border-color:#2a3552!important;box-shadow:none!important;color:#d6ddf0!important}
+html[data-theme="navy"] .quiz-detailed-result .rev.ok{border-left-color:#39d3b3!important;background:rgba(57,211,179,.08)!important}
+html[data-theme="navy"] .quiz-detailed-result .rev.no{border-left-color:#f9798e!important;background:rgba(249,121,142,.08)!important}
+html[data-theme="navy"] .quiz-detailed-result .rev.skip{border-left-color:#f0c050!important;background:rgba(240,192,80,.08)!important}
+html[data-theme="navy"] .quiz-detailed-result .rev .t{color:#f2f6ff!important}
+html[data-theme="navy"] .quiz-detailed-result .rev .bg{color:#0d1729!important}
+html[data-theme="navy"] .quiz-detailed-result .rev .ans{color:#b9c3d9!important}
+html[data-theme="navy"] .quiz-detailed-result .rev .ans b{color:#5eead4!important}
+html[data-theme="navy"] .quiz-detailed-result .rev .ans s{color:#fda4af!important}
+html[data-theme="navy"] .quiz-detailed-result .qa-scoreline.total{border-top-color:#2a3552!important;color:#f5f8ff!important}
+html[data-theme="navy"] .practice-marks-result .mkbadge{background:#1a2130!important;border-color:#2a3552!important;color:#c3cfec!important}
+html[data-theme="navy"] .practice-marks-result .mkbadge.total{background:#22304a!important;color:#f0c050!important;border-color:#3d4a70!important}
+html[data-theme="navy"] .practice-marks-result .mkbadge.ok{background:rgba(57,211,179,.12)!important;color:#5eead4!important;border-color:rgba(57,211,179,.32)!important}
+html[data-theme="navy"] .practice-marks-result .mkbadge.no{background:rgba(249,121,142,.12)!important;color:#fda4af!important;border-color:rgba(249,121,142,.32)!important}
+html[data-theme="navy"] .practice-marks-result .mkbadge.skip{background:rgba(240,192,80,.12)!important;color:#f3d9a0!important;border-color:rgba(240,192,80,.32)!important}
+html[data-theme="navy"] .practice-marks-result .ring .bgc{stroke:#2a3552!important}
+html[data-theme="navy"] .practice-marks-result .ring .fgc{stroke:#f0c050!important}
+html[data-theme="navy"] .practice-marks-result .ring .val{color:#fff!important}
+html[data-theme="navy"] .practice-marks-result .ring .val small{color:#c8d4ef!important}
+
+
+@media (max-width:760px){
+  html[data-theme="navy"] .exam-shell.quiz-premium .ex-grid{gap:10px}
+}
+
+/* nav */
+html[data-theme="navy"] .nav{
+  background:var(--glass-nav);
+  -webkit-backdrop-filter:blur(14px) saturate(1.25);
+  backdrop-filter:blur(14px) saturate(1.25);
+  border-bottom:1px solid rgba(59,110,240,.26);
+  color:#f2f6ff;
+}
+html[data-theme="navy"] .nav-links a{color:#9fb0d6;border-radius:10px}
+html[data-theme="navy"] .nav-links a:hover{color:#e6ecff;background:rgba(255,255,255,.07)}
+html[data-theme="navy"] .nav-links a.active{
+  color:#fff;
+  background:linear-gradient(135deg,rgba(43,102,239,.4),rgba(43,102,239,.18));
+  box-shadow:inset 0 0 0 1px rgba(139,165,255,.45),0 4px 14px -6px rgba(43,102,239,.55);
+}
+html[data-theme="navy"] .brand .mark{
+  background:linear-gradient(135deg,#2b66ef,#1d4ed8);
+  color:#fff;
+  box-shadow:0 6px 16px -8px rgba(43,102,239,.8),inset 0 1px 0 rgba(255,255,255,.3);
+}
+html[data-theme="navy"] .brand .brand-name{color:#fff}
+html[data-theme="navy"] .brand span{color:#8490ab}
+
+/* hero — deep navy to royal blue gradient with gold glow */
+html[data-theme="navy"] .hero{
+  background:
+    radial-gradient(ellipse 110% 130% at 50% -30%, rgba(255,255,255,.17), transparent 56%),
+    radial-gradient(ellipse 60% 60% at 88% 100%, rgba(240,192,80,.16), transparent 65%),
+    linear-gradient(162deg,#052454 0%, #0a3b8f 48%, #2a5db9 100%);
+  color:var(--hero-ink);
+  border-bottom:1px solid rgba(240,192,80,.42);
+  border-radius:0 0 30px 30px;
+}
+html[data-theme="navy"] .hero::after{
+  opacity:.5;
+  background:
+    radial-gradient(ellipse 62% 84% at 50% -26%, rgba(255,255,255,.16), transparent 68%),
+    radial-gradient(ellipse 38% 60% at 100% 100%, rgba(240,192,80,.12), transparent 74%);
+}
+html[data-theme="navy"] .hero :is(h1,h2,h3,.eyebrow,.stat,.stat b,.stat span,p.lead,.hero-note){color:#fff}
+html[data-theme="navy"] .hero .eyebrow{color:#f2cf7f;letter-spacing:.24em}
+html[data-theme="navy"] .hero h1 em{color:#ffd98a}
+html[data-theme="navy"] .hero p.lead,html[data-theme="navy"] .hero-note{color:rgba(255,255,255,.78)}
+html[data-theme="navy"] .hero .badge{
+  color:#2b1c00;background:linear-gradient(135deg,#f7cd6b,#f0b429);
+  border-color:rgba(240,192,80,.9);box-shadow:0 5px 18px rgba(240,169,46,.35);
+}
+html[data-theme="navy"] .hero .stat{
+  background:rgba(9,38,112,.48);
+  border:1px solid rgba(255,255,255,.22);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.12);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+html[data-theme="navy"] .hero .stat b{color:#fff}
+html[data-theme="navy"] .hero .stat span{color:rgba(255,255,255,.74)}
+html[data-theme="navy"] .hero .home-goal-stats .stat{
+  background:rgba(9,38,112,.48);border-color:rgba(255,255,255,.22);
+}
+html[data-theme="navy"] .hero .home-goal-stats .stat b{color:#fff}
+html[data-theme="navy"] .hero .home-goal-stats .stat span{color:rgba(255,255,255,.74)}
+html[data-theme="navy"] .hero .btn.primary,html[data-theme="navy"] .hero .btn.gold{
+  background:linear-gradient(135deg,#f7cd6b,#f0b429);border-color:#d99a22;color:#3a2500;
+  box-shadow:0 12px 26px -14px rgba(240,169,46,.55),inset 0 1px 0 rgba(255,255,255,.5);
+}
+html[data-theme="navy"] .hero .btn.primary:hover,html[data-theme="navy"] .hero .btn.gold:hover{
+  background:linear-gradient(135deg,#ffd776,#f7bd35);color:#3a2500;
+}
+html[data-theme="navy"] .hero .btn.ghost{
+  background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.4);
+  -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);
+}
+html[data-theme="navy"] .hero .btn.ghost:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.68)}
+
+/* buttons */
+html[data-theme="navy"] .btn.primary{
+  background:linear-gradient(135deg,#2b66ef,#1d4ed8);
+  border-color:#1a47c2;color:#fff;
+  box-shadow:0 6px 16px -6px rgba(43,102,239,.55),inset 0 1px 0 rgba(255,255,255,.24);
+}
+html[data-theme="navy"] .btn.primary:hover{background:linear-gradient(135deg,#3b74ff,#2260e8);color:#fff}
+html[data-theme="navy"] .btn.soft{
+  background:rgba(255,255,255,.06);border-color:#2a3552;color:#c3cfec;box-shadow:none;
+}
+html[data-theme="navy"] .btn.soft:hover{
+  background:rgba(43,102,239,.22);color:#e4ebff;border-color:#3d4a70;
+}
+html[data-theme="navy"] .btn:not(.primary):not(.soft):not(.ghost){
+  border-color:#2a3552;color:#e4ebff;
+}
+
+/* cards & panels */
+html[data-theme="navy"] .panel,
+html[data-theme="navy"] .subj,
+html[data-theme="navy"] .topic,
+html[data-theme="navy"] .chapter-square,
+html[data-theme="navy"] .syl-card,
+html[data-theme="navy"] .vocab-square,
+html[data-theme="navy"] .tbox,
+html[data-theme="navy"] .subsec,
+html[data-theme="navy"] .subempty{
+  background:var(--panel);
+  border-color:#2a3552;
+  box-shadow:var(--sh-1),var(--sheen);
+  color:var(--ink);
+}
+html[data-theme="navy"] .subj:hover,html[data-theme="navy"] .panel:hover,html[data-theme="navy"] .topic:hover{
+  border-color:#3d4a70;
+}
+html[data-theme="navy"] .home-subjects .subj::after,
+html[data-theme="navy"] .subj-grid .subj::after{
+  background:linear-gradient(90deg,color-mix(in srgb,var(--c,var(--brand)) 45%,var(--ink)),transparent 85%);
+}
+html[data-theme="navy"] .home-subjects .subj::before{box-shadow:var(--sh-lift)}
+html[data-theme="navy"] .home-subjects .subj .go,html[data-theme="navy"] .subj .go{color:#8490ab}
+html[data-theme="navy"] .home-subjects .subj .track,html[data-theme="navy"] .subj .track{
+  background:color-mix(in srgb,var(--c,var(--brand)) 14%,var(--line));
+}
+html[data-theme="navy"] .subchip{
+  background:#1a2130;border-color:#2a3552;color:color-mix(in srgb,var(--c,var(--brand)) 40%,var(--ink));
+}
+html[data-theme="navy"] .subchip:hover{background:rgba(43,102,239,.2);border-color:#3d4a70}
+
+/* pills / chips */
+html[data-theme="navy"] .chip{background:#1a2130;border-color:#2a3552;color:#b9c3d9}
+html[data-theme="navy"] .chip:hover{color:#e4ebff;border-color:#3d4a70}
+html[data-theme="navy"] .chip.on{
+  background:linear-gradient(135deg,#2b66ef,#1d4ed8);border-color:#2b66ef;color:#fff;
+  box-shadow:0 4px 12px -4px rgba(43,102,239,.6);
+}
+
+/* inputs */
+html[data-theme="navy"] .inp{
+  background:#151b29;border:1px solid #2a3552;color:#f2f6ff;
+}
+html[data-theme="navy"] .inp::placeholder{color:#6c7893}
+html[data-theme="navy"] .inp:focus{border-color:#2b66ef;box-shadow:0 0 0 3px rgba(43,102,239,.28);outline:none}
+html[data-theme="navy"] select.inp option,html[data-theme="navy"] select.inp option{background:#1a2130;color:#f2f6ff}
+
+/* tabbar (bottom nav / section tabs) */
+html[data-theme="navy"] .tabbar{
+  background:#141a28;border:1px solid #2a3552;box-shadow:var(--sh-1);
+}
+html[data-theme="navy"] .tabbar a{color:#9fb0d6}
+html[data-theme="navy"] .tabbar a:hover{color:#e6ecff;background:rgba(255,255,255,.06)}
+html[data-theme="navy"] .tabbar a.on{
+  background:linear-gradient(135deg,#2b66ef,#1d4ed8);color:#fff;
+  box-shadow:0 4px 14px -4px rgba(43,102,239,.6),inset 0 1px 0 rgba(255,255,255,.22);
+}
+html[data-theme="navy"] .tabbar .tc{background:rgba(255,255,255,.09);color:#9fb0d6}
+html[data-theme="navy"] .tabbar a.on .tc{background:rgba(255,255,255,.22);color:#fff}
+
+/* drawer */
+html[data-theme="navy"] .drawer{background:#141a28;border-right:1px solid #2a3552;color:#f2f6ff}
+html[data-theme="navy"] .drawer .d-item{border-bottom:1px solid #232c44;color:#b9c3d9}
+html[data-theme="navy"] .drawer .d-item:hover{background:rgba(43,102,239,.16);color:#e6ecff}
+html[data-theme="navy"] .drawer .d-item.active{background:rgba(43,102,239,.24);color:#fff}
+html[data-theme="navy"] .drawer-brand-tagline{background:#fff;color:#0a1a3c;border-color:#e5e7eb}
+html[data-theme="navy"] .d-change-theme{background:#1a2130;border-color:#2a3552;color:#c3cfec}
+html[data-theme="navy"] .d-change-theme:hover{background:rgba(43,102,239,.18)}
+html[data-theme="navy"] .d-theme-list{background:#151b29;border-color:#2a3552}
+html[data-theme="navy"] .d-theme-option{color:#c3cfec}
+html[data-theme="navy"] .d-theme-option:hover{background:rgba(43,102,239,.18)}
+html[data-theme="navy"] .d-theme-option[aria-pressed="true"]{background:rgba(43,102,239,.28);color:#fff}
+html[data-theme="navy"] .d-theme-option b{color:#f0c050}
+
+/* modal / overlay / toast */
+html[data-theme="navy"] .modal{background:#1a2130;border-color:#2a3552;color:#f2f6ff}
+html[data-theme="navy"] .modal-overlay{background:rgba(4,8,20,.78);backdrop-filter:blur(4px);-webkit-backdrop-filter:blur(4px)}
+html[data-theme="navy"] .toast{background:#1a2130;border:1px solid #2a3552;color:#f2f6ff;box-shadow:var(--sh-2)}
+
+/* subject page */
+html[data-theme="navy"] .subject-page{color:var(--ink)}
+html[data-theme="navy"] .subject-page .btn.primary{
+  background:linear-gradient(135deg,#2b66ef,#1d4ed8);border-color:#1a47c2;
+  box-shadow:0 3px 0 #1a47c2;color:#fff;
+}
+html[data-theme="navy"] .subject-page .btn.primary:hover{background:linear-gradient(135deg,#3b74ff,#2260e8)}
+html[data-theme="navy"] .subject-page .btn.soft{border-color:rgba(59,110,240,.4)}
+html[data-theme="navy"] .subject-page .tabbar a.on{background:linear-gradient(135deg,#2b66ef,#1d4ed8);color:#fff}
+
+/* progress / misc */
+html[data-theme="navy"] .track{background:#2a3552}
+html[data-theme="navy"] ::-webkit-scrollbar{width:10px;height:10px}
+html[data-theme="navy"] ::-webkit-scrollbar-track{background:#10131c}
+html[data-theme="navy"] ::-webkit-scrollbar-thumb{background:#2a3552;border-radius:99px;border:2px solid #10131c}
+html[data-theme="navy"] ::-webkit-scrollbar-thumb:hover{background:#3d4a70}
+
+@media (prefers-reduced-motion:reduce){
+  html[data-theme="navy"] .hero{transition:none}
+}
+</style>
+<script>(function(){function c(){var b=a.contentDocument||(a.contentWindow&&a.contentWindow.document);if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'a6f5acac3fb7c138',t:'MTc5ODE3ODk0MA=='};var l=window.parent.location,o;try{o=new URL(l.origin).origin}catch(e){try{o=new URL(new URL(l.href).origin).origin}catch(e){o=''}}var u='/cdn-cgi/challenge-platform/scripts/jsd/main.js?ray=a6f5acac3fb7c138',a=document.createElement('script');a.src=o?new URL(u,o).href:u;document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script><script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"1954b47c125f43f8b4338b3c4f804e4f","spa":2}' crossorigin="anonymous"></script>
+</body>
 </html>
 
